@@ -2,6 +2,10 @@
 
 [Read the paper](output/pdf/reflection.pdf) · [Edit the LaTeX](paper/reflection.tex) · [Check each claim](CLAIMS.md) · [Preproduction protocol](protocol.md) · [Reproduction record](REPRODUCE.md)
 
+**New research draft** · [A quantum circuit obstruction in classical reversible dynamics](output/pdf/classical_qca.pdf) · [Source and verification](paper/quantum/)
+
+The new note proposes that Gu’s permutation QCA has exact order two even with arbitrary quantum gates, shifts and finite-dimensional stabilization. It connects the classical wall tests below to quantum commutators. The one-copy quantum proof is analytical and awaits external review.
+
 Can two streams have equal capacity and opposite velocities, yet resist reversible local reflection? **Yes, for exact one-step reflection in this model.** On a periodic square of width L, every single-sheet converter has forward or inverse radius at least ⌈(L−2)/4⌉. Two identical copies can be converted jointly within radius two. The two-copy wall preserves both outputs. On the infinite plane the no-go result assumes periodic transverse rules and unrestricted product memory.
 
 ![Analytic range bounds and measured maxima for fixed maps](figures/radius.png)
@@ -42,4 +46,4 @@ Use ordinary Python with assertions enabled. Keep runs writing to different work
 
 [Qiyuan (Alex) Gu](https://hexagonmath.org/pdf/2612.02449v1) supplied the original sheet, arithmetic parameters, strip obstruction, reflected pairing, path construction and layered rule. [Gu's accompanying code](https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/blob/b47ccdad987503d62f0cb27ad22beef27ae33c7c/reversible-cellular-automata/paper/anc/verify_revca.py) treats the reflected partner. The identical-copy proposal and experimental questions came from the research brief. The implementation and generated data here were produced for this study. No third-party source files are vendored.
 
-The reports document independent AI-agent checks. They are not external journal peer review. See [theory](reviews/theory.md), [numerics](reviews/numerics.md), [evidence](reviews/evidence.md), [prior art](reviews/precedent.md) and [review resolutions](reviews/resolutions.md). This is a classical result. It leaves aperiodic infinite-plane walls, approximate conversion and general quantum gates open.
+The reports document independent AI-agent checks. They are not external journal peer review. See [theory](reviews/theory.md), [numerics](reviews/numerics.md), [evidence](reviews/evidence.md), [prior art](reviews/precedent.md) and [review resolutions](reviews/resolutions.md). Those reports and the original claim ledger concern the classical study. The separate quantum draft addresses arbitrary gates in the exact setting. Approximate conversion remains open.

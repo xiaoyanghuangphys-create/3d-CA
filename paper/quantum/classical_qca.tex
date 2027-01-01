@@ -1,0 +1,547 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.81in,top=0.93in,bottom=0.95in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,helvet,microtype,graphicx,xcolor,fancyhdr,titlesec,hyperref}
+\definecolor{ink}{HTML}{132D41}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{rust}{HTML}{993F25}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,pdftitle={A quantum circuit obstruction in classical reversible dynamics},pdfauthor={Research note | OpenAI Codex}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\color{sea}\small\sffamily\bfseries QUANTUM CELLULAR AUTOMATA}
+\rhead{\color{ink}\small\sffamily Research draft \quad / \quad 1 January 2027}
+\lfoot{\color{ink}\small\sffamily Classical reversible dynamics \quad / \quad Boundary algebra}
+\rfoot{\color{sea}\small\sffamily\bfseries \thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{sea}}{}{0em}{}
+\titlespacing*{\section}{0pt}{3pt}{5pt}
+\titlespacing*{\subsection}{0pt}{6pt}{1pt}
+\newcommand{\nm}[1]{\textcolor{sea}{\sffamily\bfseries #1}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\M}{\operatorname{Mat}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\br}{\operatorname{Br}}
+\newcommand{\isom}{\simeq_{\rm loc}}
+\newcommand{\Fig}[1]{\begin{center}\includegraphics[width=\linewidth]{#1.pdf}\end{center}}
+\newcommand{\captext}[1]{{\small\color{ink}\textsf{#1}\par}}
+\newcommand{\tagline}[1]{{\small\color{rust}\sffamily\bfseries #1\par}}
+\raggedbottom
+\usepackage{booktabs}
+\newcommand{\ccite}[1]{\textcolor{ink}{\sffamily #1}}
+\newcommand{\Tb}{\widetilde{T}}
+\begin{document}
+\tagline{RESEARCH NOTE \qquad / \qquad EXACT BOSONIC DYNAMICS}
+\vspace{6pt}
+{\fontsize{24}{27}\selectfont\color{ink}\bfseries A quantum circuit obstruction in\\classical reversible dynamics\par}
+\vspace{3pt}
+{\large The order of Gu's three-dimensional cellular automaton\par}
+\medskip
+\subsection{Abstract}
+Can quantum gates remove the classical obstruction in Gu's reversible cellular automaton? We give a proposed proof that even arbitrary finite-depth quantum circuits, shifts and finite-dimensional stabilization cannot do so. On cubic tori the minimum fixed-range circuit depth grows at least linearly in the side length. A matching construction works at every odd side length above three. We identify the algebra left at a planar cut and argue that it has exact order two in Haah's Brauer group. A local quantum trivialization would turn the ranks of strip projectors into products of rational matrix traces, which Gu's quaternion division algebra forbids. To prove cancellation, we construct a local code for two identically oriented copies. In a classical reflection experiment, one copy needs a transverse range growing linearly with the torus width. Two copies admit a joint wall of radius two. Exact simulations isolate the role of the wall from ordinary ballistic transport.
+
+\Fig{front}
+\captext{\textbf{Figure 1.} The local coding question at a planar cut. A free plane $U$ and a constrained plane $X$ have equal capacity on every rectangular torus. The two-copy converter uses both incoming sheets and returns both outgoing sheets. Order refers to stacking independent systems.}
+
+\subsection{From a classical obstruction to a quantum one}
+Gu constructed the automaton, the constrained sheet $X$, its reversed-label partner $Y$, and the code $X\times Y\cong U^2$. He also found the classical obstruction, its strip counts and the path recutting method \cite{gu}. We ask if the obstruction survives a change of \emph{quantum} coordinates. If the argument holds, the dynamics realizes a nonzero element of order two even though it fixes a product state. Our other input is a positive integer recutting for $X\times X$ developed in the companion classical study \cite{repo}. Its finite arithmetic is reproduced here.
+
+\smallskip
+\nm{Status.} This AI-assisted research draft presents a proof for scrutiny. Independent AI reviews informed the argument. The one-copy quantum result has neither external peer review nor formal verification. The computational checks concern the two-copy code and specified classical dynamics.
+
+\newpage
+\section{The question and the results}\label{intro}
+A reversible classical cellular automaton (CA) permutes configurations by a finite-range rule with a finite-range inverse. Its permutation lift takes $\ket{c}$ to $\ket{F(c)}$ on a finite torus. A quantum cellular automaton (QCA) is an automorphism of the local operator algebra with bounded spread in both directions. A spread bound $r$ enlarges each support by at most its $r$-neighborhood. We use the maximum norm throughout and work with finite-dimensional complex spins. On the infinite lattice every assertion concerns operators of finite support.
+
+\subsection{Which transformations are allowed?}
+Allow arbitrary bounded-diameter unitaries in finitely many disjoint layers, ordinary shifts of full subregisters, fixed blocking, and stabilization by adjoining full registers on which the final map acts identically. Gate choices may depend on position. A correction that works only for a specially initialized workspace obeys a weaker requirement. Write $[\alpha]$ for the stable class modulo circuits and shifts, using stacking as addition.
+
+\nm{Theorem A (proposed).} Let $\alpha_G$ be the permutation lift of Gu's Theorem 1.2. Its boundary class $[\B_X]$ in $\br_2$ is nonzero and
+\[
+       2[\B_X]=0,\qquad [\alpha_G]\ne0,\qquad 2[\alpha_G]=0.
+\]
+The same statement holds for the identical-sheet rule, which uses $\Phi:X^2\to U^2$ in place of Gu's code and translates the second sheet. Adding a compensating wire makes the double a stable circuit without residual shifts. Any bounded-spread lift inducing the same action on the product diagonal has the same class.
+
+\nm{Theorem B (exact classical wall).} For a one-step bijection from $k$ incident $X$ planes to $k$ free planes on a marked $L\times L$ torus, minimize the larger of the forward and inverse radii over all tables, including site-dependent ones. Then
+\[
+ \left\lceil (L-2)/4\right\rceil\le R_*^{(1)}(L)\le\lfloor L/2\rfloor,
+ \qquad R_*^{(2)}(L)\le\min\{2,\lfloor L/2\rfloor\}.
+\]
+The classical proof uses Gu directly. Section~\ref{finite} derives separate finite-size consequences of Theorem A for quantum maps.
+
+\subsection{Why arbitrary complex gates are a problem}
+Gu's rational division algebra splits over $\C$. Counting classical labels after a change of basis would also miss possible entanglement in a fixed exterior. We instead trivialize one reference vector, factor the full strip projector and reconstruct commuting tests from its reduced supports. Their ranks are integers even when every gate has complex entries.
+
+\Fig{road}
+\captext{\textbf{Figure 2.} Proof by contradiction for one copy. The doubling construction is logically independent.}
+
+\newpage
+\section{Gu's constrained sheets and layered rule}\label{gu}
+At position $(i,j)$ put a label $s\in\{-1,1\}^2$, a vertex $p\in\{0,1,2,3\}$ and an edge index $k$. If the label immediately east is $t$ and the vertex immediately north is $q$, legality means
+\[
+                        0\le k<M_{st}[p,q].
+\]
+An edge points north in the gap to the right of its column. Every entry of $M$ is a strictly positive integer. Thus any labels and vertices work with all indices zero. Call the sheet $X$, and take the constant first label, first vertex and edge zero for its blank $o$. The sheet $Y$ uses $M_{ts}$ instead. A free plane on $\lambda$ letters per site is denoted by $U$.
+
+\subsection{The arithmetic input}
+Use Gu's parameters $h_*=2^{-25}$, $\theta=1-h_*^2$, $\gamma=2^{-7}$ and $B_0=2^{134}(2^{50}-1)$. In the rational quaternion algebra $D$ take
+\[
+ i^2=\theta,\qquad j^2=-1,\qquad k=ij=-ji,\qquad e=1+i,\qquad [a,b]z=azb .
+\]
+Here $i,j,k$ denote basis elements only in quaternion formulas. Order labels lexicographically. Let the column of $J_r$ indexed by $s=(\epsilon,\nu)$ be $e+r(\epsilon i+\nu j+\epsilon\nu k)$ in the indicated quaternion basis. Set
+\[
+ a_s=(J_{h_*})_s,\quad 2(a_s a_t^\vee)_0=\delta_{st},\quad b_s=4e a_s^\vee e,
+ \qquad M_{st}=B_0^2J_\gamma^{-1}[a_s,b_t]J_\gamma .
+\]
+The subscript $0$ extracts the scalar component. Both families are bases since the sign characters are independent and $e$ is invertible. Write $H=\sum_s M_{ss}$. It has rank one and $\lambda=\tr H=8 B_0^2(1+\theta)$, as verified by the certificate in Section~\ref{pair}.
+
+\subsection{Equal counts, different locality}
+For two column words $u,v$ of height $h$, the number of periodic paths is
+\[
+ Z_h(u,v)=\tr\!\prod_{j=1}^h M_{u_jv_j}.
+\]
+Over $\mathbb R$ take $i=\operatorname{diag}(\sqrt\theta,-\sqrt\theta)$ and $j=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$. Left and right multiplication on $2\times2$ matrices have joint trace $\tr(x)\tr(y)$ for $z\mapsto xzy$. Thus $Z_h$ factors into traces of the $a$'s in order and the $b$'s in reverse order, times $B_0^{2h}$. It has rank one, trace $\tr H^h=\lambda^h$, and $\tr Z_h^m=\lambda^{mh}$ counts the marked $m\times h$ torus \cite[Lemma 2.1]{gu}. $Y$ transposes $Z_h$.
+
+Gu's local bijection $\Psi:X\times Y\to U^2$ and its local inverse turn two constrained sheets into ordinary spins \cite[Lemma 4.1 and Theorem 1.3]{gu}. Decode $w_z=\Psi(x_z,y_z)$. One step is
+\[
+          (F_G w)_z=\Psi(x_z,y_{z+1}).
+\]
+The $X$ plane stays in place. The $Y$ plane moves down one layer. Reversing the translation gives the inverse.
+
+\newpage
+\section{Why two identical copies cancel}\label{pair}
+Gu pairs $X$ with the reflected sheet $Y$. Reflecting just the second copy across an infinite plane moves sites arbitrarily far. Instead we use the anti-automorphism $T=\mathrm{diag}(1,1,-1,1)$ of $D$ in the quaternion basis. It satisfies $T(xy)=T(y)T(x)$, as is checked on $i,j$. The important extra condition is positivity in a path basis \cite{repo}.
+
+\subsection{A finite certificate for equal orientations}
+Put
+\[
+ C_{su}=B_0^2 J_1^{-1}[a_s,T a_u]J_1,\qquad
+ E_{tv}=B_0^2 J_1^{-1}[T b_v,b_t]J_1 .
+\]
+Let $d_l$ run through $1,i,j,k$ and $w_l$ through $2,2\theta,-2,2\theta$, respectively. Set
+\[
+ S=\sum_l w_l^{-1}[1,d_l]\otimes[1,d_l],\qquad
+ R=B_0(J_1^{-1})^{\otimes 2}S(J_\gamma\otimes TJ_\gamma),\qquad
+ V_{stuv}=R^{-1}(C_{su}\otimes E_{tv}).
+\]
+The accompanying \texttt{check\_pair.py} constructs these rational matrices and verifies that all entries of $M,C,E,R,V$ are positive integers. For all 256 quadruples it checks
+\[
+    V_{stuv}R=M_{st}\otimes M_{uv},\qquad
+    R V_{stuv}=C_{su}\otimes E_{tv}.
+\]
+For $H=\sum_s M_{ss}$ it also checks
+\[
+     G=\sum_{s,u} C_{su}\otimes E_{su}=R(H\otimes H)R^{-1},
+     \qquad \rk G=1,\qquad \tr G=(\tr H)^2=\lambda^2 .
+\]
+These checks passed in exact arithmetic with SymPy 1.14.0. The 65,536 entries across the $V$ matrices have bit lengths 550 to 554. These are finite checks of the local rule. The next argument handles all system sizes.
+
+\subsection{How the identities give a local code}
+At each height $y$ in a gap, the two sheets have label pairs $(s,u)$ on the left and $(t,v)$ on the right. Split the paired edge into a $V_y$ edge followed by an $R$ edge using the first identity, where $V_y=V_{stuv}$. Regroup the preceding $R$ edge with the current $V_y$ edge. The second identity turns this pair into a $C$ edge on the left and an $E$ edge on the right. Both operations use fixed bijections of finite sets with endpoints specified. $R$ is independent of the labels, so regrouping is invertible with a one-row collar.
+
+Collect at each column its $C$ path from the gap to its right and its $E$ path from the gap to its left. Including the column labels gives precisely a path of $G$, with the summand recorded by the edge. Write $G=f g^{\mathsf T}$ for positive integer vectors, using the implemented convention $f_p=\gcd_q G_{pq}$ and $g_q=G_{0q}/f_0$. Rank one makes every row a positive integer multiple of the same primitive row $g^{\mathsf T}$. An edge $p\to q$ has $f_p g_q$ choices. Split it, and pair the two halves incident at $p$. Including $p$ gives $\sum_p f_p g_p=\lambda^2$ independent choices per site. All steps reverse locally, giving $X\times X\cong U^2$.
+
+To make the bijections canonical, order intermediate vertices lexicographically. An edge of $AB$ from $p$ to $q$ through $v$ with digits $l,r$ has index $\sum_{d<v}A_{pd}B_{dq}+l B_{vq}+r$. Invert by interval search and Euclidean division. At each vertex $p$ place outgoing digit $l$ and incoming digit $r$ in the interval at $\sum_{d<p} f_dg_d+l g_p+r$. Division by $\lambda$ gives the two free digits. The outgoing digit and the previous incoming digit use recut rows $-1,0$, hence original edges in rows $-2,-1,0$ and their endpoints. Decoding uses recut rows $0,1$ in the two adjacent columns. The resulting code $\Phi$ and its inverse read $[-1,1]\times[-2,1]$ and $[0,1]\times[0,2]$, respectively.
+
+\newpage
+\section{A quantum algebra on a legal sheet}\label{sheet}
+Let $\M(U^2)$ denote the algebra of finite-support matrices on the physical free spins. For a constrained sheet, independently changing one site's entire alphabet need not preserve legality. We use a smaller local generating set and keep track of its support in the physical algebra via $\Psi$. We call a bounded-spread isomorphism to full spins a \emph{chart}. A local isomorphism is denoted $\isom$.
+
+\subsection{Local matrices on legal configurations}
+On a finite torus the sheet Hilbert space has orthonormal basis $\ket{x}$ for $x\in X_{m,n}$. On the plane use local rules acting on the span of legal configurations, or on the sector of finite changes of $o$. Take the $*$-algebra $\B_X$ generated by site-symbol projections and the following partial matrix units. Change one symbol to another, with coefficient one if the old symbol matches and the result is legal, and zero otherwise. The legality test is local. The adjoint reverses the replacement. Define $\B_Y$ in the same way.
+
+These generators implement any fixed finite legal substitution controlled by a finite collar. First zero all edge indices in the changed set, then change labels and vertices and restore the desired indices. To avoid temporarily violating a crossing constraint, also zero the indices of the affected outside edges and restore their values at the end. Partition by the finitely many collar patterns, using controls on the initial pattern. This realizes the required matrix element. In particular changes between patterns surrounded by a blank collar need only the collar as a control.
+
+On a torus the generated algebra is the entire matrix algebra. Diagonal products separate basis vectors, and the path through zero indices connects any two legal sheets. On the plane, every legal patch occurs with a blank exterior by retaining its required halo of labels and vertices and putting zero indices outside the patch. Thus finite-radius identities can be checked on large tori or on a blank background with finite changes. This includes off-diagonal entries.
+
+\subsection{Why the two factors are complementary}
+Under $\Psi$, a local substitution in one sheet becomes a bounded local matrix on $U^2$. Its support enlarges only by the radii of decoding, testing and re-encoding. Conversely a physical on-site matrix unit decodes to changes in a fixed neighborhood of the two sheets, controlled by finitely many symbols. Resolve the controls and expand the change as a sum of products of the substitutions above. In each summand admissibility is checked separately in the two sheets. This proves
+\[
+              \B_X\otimes\B_Y \ \isom\ \M(U^2)
+                                                        \tag{1}
+\]
+with bounded spread in both directions. The identical argument applies to $\Phi$ with two $X$ factors. Faithfulness follows by the product representation or local patch extension. Products of the on-site expansions work for arbitrary finite supports with the same additive enlargement. In particular the factors are invertible in Haah's sense.
+
+\subsection{Which equivalence does the cut measure?}
+A local subalgebra is invertible when it and its commutant generate every local operator with uniformly bounded enlargement. The stable classes of such algebras on the plane form $\br_2$ under tensor product. The zero class is characterized by the existence of a chart after tensoring with on-site full matrix algebras. Blending two QCAs along $z$ means finding a third QCA agreeing with one sufficiently far below a plane and the other sufficiently far above it. Haah's Theorem 3.15 \cite{haah} identifies the group modulo fixed-axis blending and shifts with $\br_2$. We use the implication from a nonzero class to a circuit obstruction.
+
+\newpage
+\section{Identifying the cut and reducing to periodic maps}\label{period}
+Use $\alpha(O)=F_{\rm G} O F_{\rm G}^{*}$ on finite tori and the induced local action on the infinite lattice. Locality follows from (1). In decoded coordinates
+\[
+        (x_z,y_z)\ \longmapsto\ (x_z,y_{z+1}).
+\]
+An operator on the input $Y$ sheet at height $z$ moves to $z-1$. The image of the algebra on $z\leq0$ consists of all full layers at $z\leq-1$ and just $\B_X$ at zero. For a thicker boundary slab there are extra full layers. This identifies the boundary class as $[\B_X]$ by Haah's definition \cite[Sec.~3]{haah}. The other orientation gives its inverse. In this convention the boundary keeps the stationary factor. In the identical-pair model both factors are copies of $\B_X$.
+
+\subsection{The contradiction hypothesis}
+If this class vanishes, after adding on-site full factors there is a bounded-spread $*$-isomorphism
+\[
+             g:\B_X\otimes\M(a)\ \longrightarrow\ \M(b).             \tag{2}
+\]
+Here $a,b$ are local dimension assignments and $\M(a),\M(b)$ are the resulting full spin algebras. We use the physical support of the embedded subalgebra. The uniform bound applies to finite supports of any size. Both directions are local. The inverse image of a target site operator commutes with source operators sufficiently far away. In the ambient presentation it also commutes with the complementary sheet, so (1) bounds its physical support. No claim that $g$ preserves a diagonal is made.
+
+\subsection{Why the maps can be repeated}
+We use a specific part of the proof of \cite[Prop.~4.65 and Thm.~4.66, pp.~35--36]{klh}. Its ungraded construction gives (2) on a square torus with spread bounded independently of a sufficiently large side. In outline, embed the full-site factors of the inverse chart in the interior of a large square. Their remaining commutant lies on a thickened pair of circles on the torus. The one-dimensional complex result supplies bounded-diameter matrix factors there, completing a torus chart. The initial stabilization may have arbitrary finite site dimensions. The last paragraph of that proof gives the bosonic version. We use the \emph{torus witness} in the proof. Periodicity of dimensions alone would not imply periodicity of the isomorphism.
+
+For this application we also need to identify the algebra to which the torus argument applies. The torus sheet factor in that construction equals the one defined above. Include the local sheet generators in the two descending families. They commute across factors, and already generate the full ambient algebra by (1). Each torus factor therefore contains its legal-sheet algebra and commutes with the other one. The finite double commutant gives equality. The two factors on each finite torus are full matrices on the two legal-configuration spaces.
+
+Reflect the chart in the horizontal coordinate to get the corresponding chart of $Y$. The reflected label in column $i$ is $s_{-i}$ and its path is the old path at $-i-1$. The gap reads $M_{s_{-i-1},s_{-i}}$. Reflect the target positions and ancillary positions as well. This gives a bounded-spread chart of the partner. The shift of path storage costs one column in each direction. No implementation of a global reflection is required. In ambient coordinates reflect the decoded pair, exchange the two factors and re-encode. This has bounded range relative to reflection. Conjugating the two coordinate systems by reflection thus keeps the spread bounded. One may alternatively use two copies of (2) and the identical-pair code.
+
+\newpage
+\section{Covers and the reference state}\label{covers}
+Combine the two charts with (1) to get a full-to-full matrix isomorphism. Its forward spread follows by expanding physical site matrices as in (1). Its inverse spread follows from the support bound in (2). Take the torus side larger than twenty times all these bounds. Repeat its local formulas and those of the inverse. On-site matrix-unit relations, commutation of nearby images and both inverse identities hold in embedded bounded neighborhoods. Far-apart images commute by disjointness. Thus the formulas give inverse isomorphisms on the plane and all sufficiently large compatible rectangular covers.
+
+On each cover decode again with $\Psi$. Each single-site legal substitution and diagonal projector for $X$ still goes solely to the first target system, since this is a local identity. The same holds for $Y$ and the respective ancillas. Each family generates its full finite sheet factor. Surjectivity of the joint map forces equality with each target factor. This gives (2) separately on every cover. The inverse acts locally on the ambient encoding as well. In particular, diagonal expectations of inverse images in legal basis vectors depend only on the source patterns in a bounded neighborhood, as one sees by fixing the other sheet to its blank.
+
+\subsection{The reference-state lemma}
+\nm{Lemma 1.} After possibly enlarging the period and adding full matrix factors on both sides, a chart as in (2) can be chosen so its finite-torus unitary sends the all-blank sheet and blank ancillas to a product of single-site states. The same local formulas work on every sufficiently large rectangular cover of one square.
+
+\emph{Reduction.} The image of the all-blank state under (2) might be entangled. We construct a bounded-spread change of target coordinates that removes this entanglement. It need not be a finite-depth circuit. This distinction lets us use only the local arm argument of Lin \cite[Sec.~14, Fig.~13, Eqs.~(14.1)--(14.3)]{lin}. The special feature here is an explicit Hilbert space for every isolated hole, with exact local matrix units. All arguments below take place in finite dimensions except for a finite-prefix selection for which local patches suffice.
+
+\subsection{Remove a periodic array of checks}
+Pin each source symbol and each ancillary site to its blank by a projector. Group the pins centered on the same site. Their images under $g$ are commuting projections $P_i$ with a unique common line on every large compatible torus. Choose an integer $d\geq2$ bounding their diameters, their distances from the source centers and the relevant chart ranges. Choose square physical boxes of half-side $b_0=20d$ centered at mesh vertices $v$. Their separation $T$ will be fixed later as a multiple of the periods.
+
+Omit all checks centered within half-side $b_0+2d$ at each vertex. Every remaining check avoids every physical box. In source coordinates the omitted squares are independent. Everywhere else the symbol and ancillary registers are fixed. Each square has a finite slot space $H_v$, spanned by all its legal fillings with blank exterior. In particular the completely healed filling is a distinguished vector $\ket{0}_v$. If $Q$ is the product of the retained checks, the chart gives an exact unitary identification
+\[
+                   \ran Q \ \cong\ \bigotimes_v H_v .                \tag{3}
+\]
+The passing space is the intersection of the ranges of the specified projections. Equation (3) determines it completely, without a residual sector.
+
+\newpage
+\section{Why the two ends of an arm separate}\label{arm}
+Let $e^v_{ij}$ be matrix units for $H_v$ on (3), realized physically by applying $g$ to a substitution of fillings controlled by a blank collar. These representatives commute with every retained check even outside the passing space. They preserve all exterior source symbols. Their restriction to (3) is the indicated full matrix action. Fix $W>b_0+5d$ large enough that the representatives and all omitted checks at $v$ are within $W-d$ of $v$.
+
+\Fig{arm}
+\captext{\textbf{Figure 3.} The arm stops at the right box. The continued ray contains the matrix units and omitted checks of that box.}
+
+\subsection{Endpoint algebras}
+At a single hole, use four disjoint rays. About its center the east ray has $x>b_0$, with $|y|\leq 3d$ through distance $5W$, and $|y|\leq W$ thereafter. Rotate this convention for the others. For one ray let $D$ be the image on $H_v$ of all finite-support matrices on it commuting with all one-hole retained checks. Define this action by pulling back through $g$ and evaluating with blank exterior. It is a unital $*$-representation since the passing space is invariant. Equivalently use a torus much larger than the support. Commutation, all matrix entries and their products are local tests with blank background and are independent of sufficiently large covers by Section~\ref{covers}.
+
+Since $H_v$ is finite, a finite prefix represents a vector-space basis of $D$. Fix such prefixes in all four directions. The four images commute by disjointness. If $m$ is the largest prefix length, take pitch $T>20(m+W)$ compatible with the period. Take a torus with at least four mesh cells each way and enough room for both endpoints and the locality collar. Each physical arm is the intersection of facing rays along the short segment. It contains both selected prefixes. Its invariant algebra consists of arm operators commuting with every retained check.
+
+\subsection{An exact product of endpoint actions}
+An invariant $O$ on an arm from $v$ to $v'$ can act only on $H_v\otimes H_{v'}$ in (3), since all other matrix units are disjoint. Let $R'$ be the product of the omitted checks at $v'$. At $v'$ form
+\[
+                    B_{ij}=R'e^{v'}_{0i} O e^{v'}_{j0}R'.                     \tag{4}
+\]
+This commutes with all one-hole retained checks for $v$. It already commutes with the mesh checks, both sides pass every restored check at $v'$, and the other holes are disjoint. Its support fits inside the continued ray from $v$. For the one-hole action $\rho_v$ and the physical all-blank image $\Omega$,
+\[
+ \bra{k}\rho_v(B_{ij})\ket{\ell}
+ =\bra{\Omega}e^v_{0k}B_{ij}e^v_{\ell0}\ket{\Omega}
+ =\bra{k,i} O \ket{\ell,j}_{\rm slots}.
+\]
+The first equality transfers across large covers by inverse locality. In the second the other slots are healed. Hence every coefficient lies in $D_v$, and likewise at $v'$. The intersection of $D_v\otimes\operatorname{End}(H_{v'})$ and $\operatorname{End}(H_v)\otimes D_{v'}$ is $D_v\otimes D_{v'}$, by extending bases. The prefixes commute with all other slot matrices. Evaluating with those slots healed shows the prefixes realize this entire product.
+
+\newpage
+\section{Extracting a product reference}\label{expose}
+At each vertex resolve the identity in each of its four commuting $D$'s into minimal projections. Select one per direction so the joint range $S_v\subset H_v$ is nonzero. Make the same choices by translation. On each arm the two selected projections give a minimal projection in the represented arm algebra, by Section~\ref{arm}. The common selected subspace is precisely $\bigotimes_v S_v$ in (3).
+
+\subsection{What the selection does on physical spins}
+Assign the remaining sites to the open mesh squares containing them. Every site within $3d$ of a grid line is in an arm or a box. Hence a diameter-$d$ check cannot meet two faces. A retained check touches at most one arm and at most one face. The narrow parts have width $6d+1$, distinct exits near a vertex are separated by at least $b_0-3d$, and widening occurs only far from vertices. At a width change the narrow corridor still separates the two sides. No retained check touches a physical box.
+
+For a given arm, expand all checks crossing to the positive side in a matrix basis on that face and collect the arm coefficients. Do the same on the negative side. The two coefficient $*$-algebras commute, by commutation of the checks and independence of the face matrix bases. Checks internal to the arm commute with both. The finite-dimensional representation theorem gives
+\[
+      H_{\rm arm}=\bigoplus_{a,c} U^+_a\otimes U^-_c\otimes M_{ac}.
+\]
+The first two modules carry the two simple actions. Internal checks impose a projection $p_{ac}$ on the multiplicity space. An arm invariant commutes with both coefficient algebras and preserves each internal passing space. Conversely every matrix on $p_{ac}M_{ac}$, extended by zero on the other sectors and the orthogonal complement, commutes with the checks. In each occupied sector the other checks act identically on that multiplicity. Thus the image algebra on (3) is precisely the direct sum of $\operatorname{End}(p_{ac}M_{ac})$ over occupied pairs.
+
+A pair is occupied if its block projection is nonzero on $\ran Q$. Lift each selected minimum to $1\otimes1\otimes\ket{m}\bra{m}$ on its pair, zero on the rest, with unit $m\in p_{ac}M_{ac}$. These lifts commute with one another and all retained checks. Each side module belongs to its own face. The surviving checks now separate by face, and all physical box spins remain free. Conversely \emph{any} product of the face kernels and box vectors passes and belongs to the selection. This proves surjectivity onto the full product.
+
+\subsection{The last change of coordinates}
+A disjoint layer of arm unitaries transfers the two side modules to fresh registers, fixing the remaining arm spins. A second layer transfers each face kernel together with the box at its lower left to a register $F_v$ and resets the rest. Both layers are ordinary unitaries after adding enough locally pinned padding and completing bases on the unused spaces. On the selected subspace their composition with the original identification induces a unitary
+\[
+                   Y_0:\bigotimes_v S_v \longrightarrow \bigotimes_v F_v.       \tag{5}
+\]
+Uniform choices on a square mesh give $\dim S_v=\dim F_v$ by comparing total dimensions. Each layer has range $O(T)$. A matrix on $S_v$, extended by zero in $H_v$, has a local representative by the matrix units. Write $I$ for the selected input embedding including padding, $E$ for adjoining the output pins, and $U_e$ for the exposing layers. Then $U_e I=E Y_0$ and surjectivity gives $U_e^*E=IY_0^*$. Thus for the local representative $\widehat A$ of $A$,
+\[
+ E^* U_e\widehat A U_e^*E=Y_0(I^*\widehat A I)Y_0^*=Y_0 A Y_0^* .
+\]
+Product pins preserve the support bound $O(T)$. The inverse has the same bound by commutation with distant full matrix factors.
+
+\newpage
+\section{A strip with a product exterior}\label{strip}
+\subsection{Completion of Lemma 1}
+On the target first rotate the healed vector in each $H_v$ to a chosen unit vector $s_v\in S_v$. Such a rotation is a physical local unitary. Lift a Hermitian logarithm by the matrix units, take its Hermitian part and exponentiate. The boxes' enlarged supports are disjoint. Follow with the two exposing layers. Choose unitaries $J_v:S_v\to F_v$ and apply $(\bigotimes_v J_v)Y_0^*$ to the exposed registers, tensored with the identity on the other spins. This is a bounded-spread map on the whole target. It sends $Y_0(\bigotimes s_v)$ to a product. All padding can be added on \emph{both} sides of (2) with the identity map before these operations. Only the reference vector requires it to be blank.
+
+The new map on the entire algebra still has spread $O(T)$ independently of the torus size. Fix one torus much larger than this spread and repeat this full-spin change of coordinates on covers as in Section~\ref{covers}, composing with the lifted chart. A single-site output pin has expectation one in the image of the blank on every cover by inverse locality. Hence the entire image is the same product pattern. This proves Lemma 1. \hfill$\square$
+
+\subsection{The rank experiment}
+Use this modified $g$. Fix a compatible horizontal circumference much larger than all radii. Use a variable vertical period $h$ divisible by the common vertical period. Write $r$ for a common bound on image supports of tests and the radius needed for inverse local expectations. Choose a horizontal interval of columns $0,\ldots,W_0-1$ with $W_0>4r+4$ and exterior width $>6r+6$. We may increase the fixed circumference to achieve this.
+
+Keep all source registers free in the interval, except for the label word $u$ at column 0. Outside, freeze every register to blank with one exception, the label word $v$ at column $W_0$. Introduce a quantum flag register with a distinguished label basis at each end of each row. Impose equality of the physical labels with their flags, leaving the flag values unfixed for now. Every test is a diagonal projection. The flags are spectators under the chart. In particular no pins on added ancillas cross the free interval.
+
+For height $h$ write $Z_h(u,v)=\tr\prod_{j=1}^h M_{u_jv_j}$. Gu's count \cite[Lemma 2.1]{gu} says the joint rank at fixed flags is
+\[
+           c^{h/h_0}\lambda^{h(W_0-1)} Z_h(u,v),                    \tag{6}
+\]
+where $h_0$ is a common row period and $c$ is the product of ancillary dimensions in the free interval over that period. Indeed $Z_h$ as a matrix of words has rank one and trace $\lambda^h$. Summing the intermediate labels gives the $(u,v)$ entry of $Z_h^{W_0}$. Exterior zero edges are always legal. The same count holds after $g$ by unitarity on the finite torus.
+
+\subsection{Cutting the frozen exterior}
+Every target site outside $J=[-r,W_0+r]$ has its blank product value in the image of every allowed basis input. Its rank-one pin has expectation one by inverse locality. Thus the \emph{whole} passing space lies in the tensor product with this fixed exterior line. This statement includes superpositions and the flag registers.
+
+\Fig{strip}
+\captext{\textbf{Figure 4.} A horizontal section of the strip with $W=W_0$. Its two ends carry different flags. Outside $J$ the target registers are pinned to a product. The unfixed middle separates the two sets of tests.}
+
+\newpage
+\section{Recovering commuting tests at the two ends}\label{row}
+Let $P$ be the full image passing projector with flags unfixed. Let $\iota$ embed the Hilbert space on $J$ by appending the fixed exterior vector. Compress each positive penalty $1-P_i$ for the strip tests to this embedding. Indeed $\langle \psi,\iota^*(1-P_i)\iota\psi\rangle=\|(1-P_i)\iota\psi\|^2$. The preceding containment therefore makes the intersection of the compressed kernels exact.
+
+Each test touching $J$ acts after compression only near its left or right end, as all test centers are outside the interior $1,\ldots,W_0-1$. The two sets are disjoint by our width choice. A test wholly outside gives zero penalty on the prescribed exterior. Split the middle free registers between the ends. With $E$ denoting the exterior product projector, we have the exact factorization
+\[
+                         P=P_L\otimes P_R\otimes E.                  \tag{7}
+\]
+The left and right projectors commute with their own on-site flag projectors because $P$ does. Crucially, we make no commutation claim about the compressed penalties.
+
+\subsection{The row-support lemma}
+\nm{Lemma 2.} Consider a fixed periodic nearest-neighbor chain of commuting projections on a ring, with nonzero common passing projector $P$. After blocking a period, write $N$ for its length. For all sufficiently large $N$ divisible by one fixed integer, the support projections of the adjacent two-site marginals of $P$ are independent of $N$, commute, and their product equals $P$.
+
+\emph{Proof.} Use the interaction-algebra decomposition of Bravyi and Vyalyi \cite{bv}. Absorb on-site terms into a neighboring bond and take the product on each bond. At each site the incoming and outgoing coefficient algebras commute by expansion on the two disjoint neighbors. Decompose the local space as $\bigoplus_s L_s\otimes R_s$, assigning any multiplicity to one side. On adjacent sectors $s,t$ the bond acts by a projection $K_{st}$ on $R_s\otimes L_t$. The ring passing space is the direct sum over cyclic sector words of the tensor products of the bond ranges. Put an arrow $s\to t$ when $K_{st}\ne 0$.
+
+Keep only edges within strongly connected components containing cycles. Take $N$ a large multiple of all their periods. Any path $p\to s\to t\to q$ in one such component extends to a closed walk of length $N$. Indeed a return path of length $N-3$ has the allowed residue and exists for all large such lengths by the cyclic decomposition of a finite irreducible graph. Finitely many paths give a common threshold.
+
+Let $I_s$ be the span of the incoming reduced supports on $L_s$ within this component and $O_t$ the analogous outgoing span on $R_t$. Write $\Pi$ for an orthogonal support projector. In the pair $s,t$ the two-site marginal support is exactly
+\[
+                        \Pi_{I_s}\otimes K_{st}\otimes\Pi_{O_t}.      \tag{8}
+\]
+It is zero for other pairs. The two flanking edges can be chosen independently by the extension property. This gives equality in (8), since partial traces of the other bond factors supply positive weights.
+
+Adjacent projectors (8) commute. On a fixed sector triple the only possible conflicts are between a bond and an end support containing its reduced range. Each such support acts identically on the bond range. Each marginal support lies under its original bond test, and the full passing space lies in every marginal support. This proves the product identity and Lemma 2. \hfill$\square$
+
+\newpage
+\section{Extracting rational transfers from quantum ranks}\label{transfer}
+\subsection{Apply the lemma before restricting the flags}
+At fixed horizontal circumference, block sufficiently many rows into a site to make the original strip checks nearest-neighbor and periodic. Apply Lemma 2 to this \emph{full} chain. By (7) every two-site support factors across left, right and exterior, since partial trace and range of a positive tensor product both factor. These separate supports are fixed by the joint support, for example by tracing out the other factors and taking support again. Denote the bond-$i$ support by $L_i\otimes R_i\otimes E_i$, with identities on untouched rows. The factors are nonzero for every admissible length.
+
+Trace the joint commutator over the right and exterior. Cyclicity gives
+\[
+       0=[L_i,L_j]\,\tr(R_iR_j)\,\tr(E_i E_j).
+\]
+Both scalar factors are positive. For projections $A,B$, $\tr(AB)=\|AB\|_{\rm HS}^2$. The product is nonzero here because the ranges contain the corresponding global passing space. The same applies on the right. Taking products in (7) now gives each individual passing projector as the product of its own nearest-neighbor supports. Each incident support also commutes with its on-site flag projectors by partial trace of the global commutation identity.
+
+\subsection{Count fixed flag words}
+Apply the same interaction decomposition separately on the left, retaining the multiplicity $C_s$ in $L_s\otimes R_s\otimes C_s$. The on-site flag projection for a blocked word $\xi$ commutes with both coefficient algebras and hence acts on $C_s$ by a projection $F_{\xi,s}$. If the left bond is $K^L_{st}$ on $R_s\otimes L_t$, the rank transfer matrix has entries
+\[
+                 A_\xi(s,t)=\rk F_{\xi,s}\ \rk K^L_{st}.
+\]
+Summing dimensions over cyclic sector words gives $\tr\prod_i A_{\xi_i}$. The right side gives integer matrices $B_\eta$ by the same argument. All matrices are fixed before specifying the words. Only dimensions enter these matrices. The gates can have arbitrary complex entries.
+
+Take a further block multiple of all required periods larger than the threshold of Lemma 2, and absorb (6)'s pure power into one family by rational rescaling. With $b$ fine rows per final block we obtain fixed rational matrices satisfying, for every $n\geq1$,
+\[
+         Z_{bn}(u,v)=\tr(P_{\xi_1}\cdots P_{\xi_n})\,
+                       \tr(Q_{\eta_1}\cdots Q_{\eta_n}).             \tag{9}
+\]
+Here $u=\xi_1\cdots\xi_n$ and $v=\eta_1\cdots\eta_n$. Even $n=1$ represents a sufficiently long original ring. The quantifiers in (9) matter. For a single height, $Z_h$ is already a positive integer matrix of rank one. It can be factored with integer vectors at that height. The contradiction comes from using the \emph{same} finite matrices for every word and every length. Gu's Lemma 3.2 and Proposition 3.4 exclude exactly this possibility.
+
+\newpage
+\section{How the division algebra rules out one copy}\label{end}
+\subsection{Why no pair of rational transfers exists}
+Gu's multiplicities are the matrices of scaled left and right multiplication in the rational quaternion algebra $D$ on $1,i,j,ij$, with $i^2=\theta=1-2^{-50}$, $j^2=-1$, $ij=-ji$. Specifically $M_{st}$ represents $B_0^2[a_s,b_t]$ in a common basis, with $[x,y]z=xzy$, $B_0=2^{134}(2^{50}-1)$, and each letter family a rational basis. The reduced norm of $x$ is $x_0^2+x_2^2-\theta(x_1^2+x_3^2)$. A nonzero rational sum of two squares has even 3-adic valuation, by reduction modulo three after clearing denominators. Meanwhile $\theta$ has valuation one since $2^{50}-1\equiv3\bmod9$. Thus $D$ is a division algebra.
+
+In the length-$b$ words keep all but the first letter fixed. The products of the $a$'s and the reverse products of the $b$'s are still bases by invertibility. Divide the first transfer matrices by $B_0^{2b}$ and extend both families linearly on these bases. Multilinearity of (9) yields maps $P,Q$ over $\Q$ with
+\[
+   \tr\!\left(\prod_{i=1}^n P(x_i)\right)
+   \tr\!\left(\prod_{i=1}^n Q(y_i)\right)
+   =\tr[x_1\cdots x_n,y_n\cdots y_1]
+\]
+for arbitrary inputs. Put $P_0=P(1), Q_0=Q(1)$. All positive power traces of $P_0\otimes Q_0$ equal four. The formal determinant identity gives $\det(1-tP_0\otimes Q_0)=(1-t)^4$. For large $k$, the stabilized images $A=\ran P_0^k$ and $B=\ran Q_0^k$ satisfy $\dim A\dim B=4$.
+
+For $x\ne0$ repeat the word $1^k x1^k x^{-1}$ in the first factor and use all units in the second. All power traces of
+\[
+                 P_0^kP(x)P_0^kP(x^{-1})\otimes Q_0^{2k+2}
+\]
+are four. Its rank is at least four and at most $\dim(P_0^kP(x)A)\dim B$. Thus $P_0^kP(x)$ is invertible on $A$ for every $x\ne0$. Evaluation on any fixed nonzero vector in $A$ embeds $D$ linearly in $A$. Exchanging the sides gives $\dim A,\dim B\geq4$, impossible. This recovers Gu's argument \cite[Sec.~3]{gu} and contradicts (2).
+
+\subsection{From the cut to circuits}
+By Haah's Theorem 3.15 \cite{haah}, a nonzero boundary class obstructs fixed-axis blending to a shift. A finite-depth circuit blends to the identity by truncating its layers. Adjoining full idle tracks does not change the class, and shifts have only full matrix boundary factors \cite[Sec.~3]{yang}. For two automorphisms on the same system,
+\[
+ (\alpha\beta)\otimes\id=(\alpha\otimes\beta)(\beta\otimes\beta^{-1}).
+\]
+The last factor is a circuit by the swap argument in Section~\ref{meaning}. Cutting off this circuit on one side gives a blend between the two maps. The boundary class is therefore additive under composition as well as stacking. This covers interleaved circuits and partial shifts.
+
+This direction does not require the converse equivalence between blending and circuits. We obtain quantum nontriviality for the original Gu lift using only the reflected-pair construction. Applying the same cut argument with $\Phi$ leaves the same factor $\B_X$ for the identical-sheet rule.
+
+\newpage
+\section{Stacking, compensation and phases}\label{meaning}
+\subsection{Why the order is exactly two}
+The additional input for the order is the actual local code $\Phi:X\times X\cong U^2$ in \cite[Secs.~2--3]{repo}, verified in Section~\ref{pair}. Quantizing it as in Section~\ref{sheet} gives $2[\B_X]=0$. In (1) also $[\B_Y]=-[\B_X]$. The two classes therefore coincide. The one-copy obstruction proves exact order two in the boundary group.
+
+For the stable circuit statement, both $X^2$ and $Y^2$ are locally full. For the latter reflect both sides of the identical-copy code, including the one-column adjustment on the paths. The resulting local rule has bounded range because input and output coordinates are reflected together. In two copies of Gu's system, recode the two stationary sheets together and the two moving sheets together on every layer. This is a bounded-spread full-spin change of coordinates $V$ conjugating the double to an ordinary shift with stationary factors.
+
+For any full-spin QCA $V$, the map $V\otimes V^{-1}$ is a circuit. With $D_0$ the on-site interchange of two systems, use
+\[
+       (V\otimes\id)D_0(V^{-1}\otimes\id)D_0=V\otimes V^{-1}.
+\]
+The conjugated on-site swaps commute, have uniformly bounded support, and admit a finite disjoint coloring. Thus conjugating by $V$ after adding an idle copy costs only a circuit. With a compensating return wire per copy the paired opposite shifts themselves are swaps in finite depth. Compensation on an existing wire is stably circuit equivalent to a separate return wire by the same opposite-shift cancellation.
+
+\subsection{The choice of phases does not change the class}
+Suppose a second QCA has exactly the same action as $\alpha_G$ on every classical diagonal observable. Composing with the inverse gives a QCA $\beta$ fixing the diagonal pointwise. The following argument uses the local form of a diagonal-fixing map from Gross et al. \cite[Sec.~6.4]{gnvw} and works in every finite dimension.
+
+For a matrix unit $E^x_{a0}$ at site $x$, commutation with all diagonal operators elsewhere and its two end projections force
+\[
+                  \beta(E^x_{a0})=E^x_{a0}\, f_x(a;c_{N_x}),
+\]
+where $N_x$ is the punctured spread neighborhood, $f_x$ is diagonal of modulus one, and $f_x(0;\cdot)=1$. These modulus conditions follow from the matrix-unit relations. Choose a total order on sites. At each $x$ put a diagonal gate with phase $f_x(c_x;c_{N_x}^{<})$, using the actual configuration on earlier neighbors and zero on later ones. The gates commute and their bounded neighborhoods admit a finite coloring.
+
+On a finite change of the all-zero configuration the product phase is the amplitude obtained by applying the images of the corresponding creation matrix units in the chosen order. Only changed sites contribute. Different-site images commute. Applying the unit at $x$ last gives exactly the ratio $f_x$ relative to the configuration with $c_x=0$. Thus the diagonal circuit realizes $\beta$ on every $E^x_{a0}$, hence on every matrix unit. Finite patterns suffice by locality. This completes Theorem A. \hfill$\square$
+
+\newpage
+\section{Consequences on finite quantum systems}\label{finite}
+There are two lengths to distinguish. A sheet isomorphism has a spread. A circuit implementing a bulk step has an accumulated range, even if its final action has very small spread. Both bounds here follow from the proposed one-copy proof.
+
+\subsection{A lower bound for quantum coordinates on the sheet}
+Measure the spread of a finite version of (2) in the ambient $\Psi$ encoding, with ancillas on their actual sites. Even allowing arbitrary site dimensions and nonuniform tables on each $L\times L$ torus, the least two-way spread is $\Omega(L)$.
+
+Indeed let this spread be $r$. Reflect the chart to the other factor as in Section~\ref{period}. The reflection of the encoded pair with interchange has a fixed locality cost beyond reflection, say $c_1$, independent of $L$. A physical site splits into products on the two sheets within a fixed radius $c_2$ by (1). Thus the combined full-spin map and its inverse have spread at most $r+c$ for a fixed $c$ absorbing these costs, the encoding radii and test neighborhoods. For $20(r+c)<L$, the local matrix identities lift as in Section~\ref{covers}. On the plane the image of each sheet lies on its own target factors. To see equality, expand the preimage of a first-target operator in the two factors and take an expectation on the second target. This returns the operator as an image of the first factor alone. We have produced the forbidden (2). This also explains why arbitrary finite-torus choices do not evade the argument. The constant here is deliberately loose.
+
+\subsection{A circuit lower bound even for classical output tests}
+On the $L^3$ torus suppose a circuit implements Gu's permutation on every basis input, allowing a phase for every input. Additional registers must reproduce their input symbols on all assignments. Include ordinary wire shifts as layers. Set $S$ equal to the sum over layers of the maximum gate diameter or wire displacement of that layer. Let $r_0$ bound the radius of the corresponding infinite update on diagonal site tests. Then
+\[
+                         S\ \geq\ L/4-r_0 .                         \tag{10}
+\]
+Otherwise lift each gate about one of its sites by taking the short displacement to every other site. With diameter below $L/4$, these lifts preserve all pairwise displacements. Periodic copies of gates in one layer are disjoint, and the lifted wire permutations are bijections. The complete light cone of a site fits within radius $S$, which embeds together with its comparison neighborhood of radius $r_0$. The lifted circuit therefore agrees on every site projector with the infinite classical update. Section~\ref{meaning} removes any remaining phases. This contradicts Theorem A.
+
+For fixed-range layers the depth is at least linear in $L$. The same proof works for the compensated version. A single QCA step still has bounded spread. Compare the distinct complexity example of \cite[Sec.~1.1]{klhthree}.
+
+\subsection{A matching construction on odd tori}
+For odd $L\ge5$, exchange the two moving $Y$ factors on layers $i,i+1$ while fixing both $X$ factors. Denote this bounded-spread involution by $h_i$. The ascending sweep $h_0,h_1,\ldots,h_{L-2}$ sends $y_z$ to output layer $z-1$ cyclically. Pair successive operations. For each even $i$ use $j=i+3\bmod L$. The two layers of $h_j$ avoid $i,i+1,i+2$. Perform $h_i h_j$ followed by $h_{i+1}h_j$. The auxiliary exchanges cancel, and each product costs constant depth by the $V\otimes V^{-1}$ identity on two nearby stacks, since $h=h^{-1}$. This gives $O(L)$ depth for the permutation lift, without initialized ancillas. Together with (10) the optimal fixed-range depth on odd tori is $\Theta(L)$, even when output phases are left free.
+
+\newpage
+\section{From stacking to a reversible wall}\label{wall}
+To give the obstruction a direct physical test, take the identical-pair representative from \cite{repo}. At height $z$ store two full registers $w_z=(a_z,b_z)=\Phi(x_z,y_z)$ and an independent return wire $r_z\in U$. The ballistic step $\Tb$ reads
+\[
+               x'_z=x_z,\qquad y'_z=y_{z+1},\qquad r'_z=r_{z-1}.
+\]
+The microscopic alphabet is completely free. Pairing the stationary and moving copies separately in the double converts $\Tb^{\otimes2}$ to counterpropagating free wires and stationary registers. The bare automaton $F$ omits $r$. If $P$ moves only $a$ down one layer, the alternative $P^{-1}F$ with an idle return wire differs from $\Tb$ by a pair of opposite shifts, a swap circuit. This correspondence is for a single step. It need not preserve repeated time histories.
+
+\subsection{Reflect all the information}
+On $z\ge0$ set $r'_0=f(y_0)$ at the wall and retain the bulk translations elsewhere. Recovery at the wall requires $f^{-1}$. For two arrivals from independent copies, take $f=\Phi$ and keep both outputs. This proves the upper bound two in Theorem B. The diameter bound follows from equal torus counts, which supply a bijection by arbitrary enumeration.
+
+\subsection{Why even site-dependent classical walls must reach far}
+Assume a one-copy torus bijection with both radii at most $R$ and $4R+2<L$. Repeat all its tables periodically on the plane. The lifted inverse yields a legal sheet because each legality check uses only a radius-$(R+1)$ free input patch that embeds on the torus. Testing either composition requires a radius-$2R$ input patch. In $X$, retain its symbols and its one-site halo of labels and vertices. Set all remaining indices to zero. Positivity extends this assignment to the torus since the square with halo has side $4R+3\le L$. Free patterns extend directly. Therefore the two compositions are identities everywhere. After grouping by $L$ the lifted periodic code contradicts Gu's Theorem 1.3. This proves Theorem B. \hfill$\square$
+
+Independent full memory can be included on both sides of the same proof, because Gu also allows multiplication by a full shift. More generally, let a bijective wall rebuild a collar $0\le z<l$ with $l\ge1$. Fix the high outputs. In decoded coordinates this fixes exactly $x_{\ge l},y_{\ge l+1},r_{\ge l-1}$. What remains at the input is $l$ full pairs, one extra $y_l$, $l-1$ free wires and memory. All low output registers and memory are freely specifiable. Thus this wall too would convert one $X$ times free factors to free factors. Forming the mixed layer at $l$ costs only a fixed transverse enlargement. This argument concerns exact one-step reflection with all memory states allowed.
+
+\subsection{A numerical prediction with a quantifier}
+At width 64 every direct one-copy converter must have radius at least 16 in one direction. A global ranking converter might instead need 32. A witness of reach 32 proves the radius of that particular map because no point is farther away. Finding one localized example for two copies suffices to prove an upper bound once its local rule and inverse are verified. Searching a collection of one-copy maps cannot replace the lower-bound proof. These different roles determine the controls below.
+
+\newpage
+\section{Transport and the moment of reflection}\label{transport}
+In the ballistic model, let $d_z$ be the high label bit of $y_z$ and $u_z$ the parity of $r_z$ at a fixed transverse site. These are local observables of the physical spins. Put
+\[
+ n_z=d_z+u_z,\qquad j_{z+1/2}=u_z-d_{z+1}.
+\]
+The shifts $d_z(t)=d_{z+t}(0)$ and $u_z(t)=u_{z-t}(0)$ give $n_z(t+1)-n_z(t)=j_{z-1/2}(t)-j_{z+1/2}(t)$. Independent bits can reproduce this entire history. Even the staggered Rule 150 projection \cite{rule}, $\sigma_{2z}=d_z\oplus u_z$ and $\sigma_{2z+1}=d_{z+1}\oplus u_z$, discards the information of interest. XOR each even spin with its two neighbors, then do the same for odd spins. Substitution gives exactly the translated fields.
+
+\subsection{A control for bulk transport}
+On an $8\times8\times64$ torus, prepare $(\Pr d,\Pr u)=(.15,.70)$ below the junction and $(.80,.20)$ above. Draw remaining label bits and vertices uniformly, each legal edge conditionally uniformly, and return letters uniformly given parity. The junction mean current for the first 16 samples in time is $.70-.80=-.10$. The 1,024 lane-time samples give $707$ upward and $841$ downward ones, hence $-0.13086$ with estimated standard error $0.01839$. All $65{,}536$ decoded lane-times agree with the free translation control. Thus these current data cannot diagnose the obstruction.
+
+\subsection{A localized pulse in a slab}
+In nine planes of width 16, put $f$ at the bottom and $f^{-1}$ at the top. At $t=0$ change the edge digit at $(8,8)$ of $y_3$ by half its legal range rounded down, modulo its radix. In a free control change the digit by $\lambda/2$. The disturbance reaches $y_0$ at step three and appears in the return plane at step four. All five evolutions reversed exactly after seven steps.
+
+\Fig{pulse}
+\captext{\textbf{Figure 5.} Measured output differences at step four. Each square is a $16\times16$ torus. A ring marks the edited input coordinate. The joint response includes both outputs. The ordinary half-shift changes only one site, yet reaches just as far as the two global rankings.}
+
+The global rank wall orders paths by their starting vertex, subsequent vertices and parallel edge indices. It converts the mixed radices $Z_L(w_i,w_{i+1})$ into $Z_L(w_i,w_i)$, then codes each label word and diagonal path as $L$ free digits. Rank one makes the products of the radices equal. The second convention changes the marked origin and digit ordering. Both maps are bijective. For each marked column word $w$, its admissible ranks number $Z_L(w,w)$. The sum of these radices is $\lambda^L$, so the word and rank together fit in exactly one free column.
+
+\newpage
+\section{What the numerical witnesses measure}\label{num}
+For a legal input pair differing at one site $p$, record the number of changed output sites and the largest periodic distance from $p$. Count a site once if either output track differs. A response at distance $d$ proves a lower bound $d$ for that map and direction. The diameter or a code window supplies the matching upper bound in the examples below.
+
+\Fig{bounds}
+\captext{\textbf{Figure 6.} Left, Theorem B bounds the best single-copy radius and supplies a two-copy upper bound. Right, single edits attain the analytic upper bounds for these five maps in both directions. Colors are offset horizontally to separate equal values.}
+
+\subsection{A quantitative comparison of fixed maps}
+The table counts random single-site probes attaining $L/2$ for the two rankings and 2 for the joint map. Entries are forward / inverse for $N$ trials \emph{each way}. At width four the thresholds coincide. The last columns report median numbers of changed sites for the first ranking and the joint map.
+\begin{center}
+\small
+\begin{tabular}{rrccccc}
+\toprule
+$L$ & $N$ & Rank hits & Reordered hits & Joint hits & Rank sites & Joint sites\\
+\midrule
+\csname @@input\endcsname trials.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+For the width-64 inverse rank map the six changed-site counts range from 26 to 3,789. The half-shift always moves exactly one changed digit to the antipode. The on-site control always keeps that change at the original site. Thus a long reach can accompany either a sparse or a broad response.
+
+\subsection{Sampling and limits}
+For a constrained input we sample independent uniform labels and vertices, then uniform legal edges conditional on their endpoints. An inverse trial starts from uniform free digits. Add a random nonzero offset modulo the first track's local radix at a random site. The independent partner remains fixed. Maps share seeds. The forward and inverse ensembles differ, so their empirical medians do not establish a directional law. Of 860 random records, 516 enter the table and 344 are controls. The other 300 directed single edits and 100 paired probes are excluded from frequencies. At $L=64$ even $6/6$ hits give a nominal 95\% Wilson interval of roughly $[0.61,1]$. These data provide exact witnesses for chosen maps, with no optimization over all walls.
+
+\newpage
+\section{An operator interpretation of the experiment}\label{operator}
+A classical change of output has an exact interpretation in the quantum lift. Consider a fixed converter $f$ in either direction, acting as
+\[
+                  W\ket{x}=e^{\mathrm i\vartheta(x)}\ket{f(x)}.
+\]
+Let $S_p$ be a permutation implementing an input edit at $p$. For a set $B$ of output sites let $P_{B,a}$ test the full pattern $a$ on $B$, and write $A_{B,a}=W^*P_{B,a}W$. For any distribution $\mu$ on allowed inputs define $\rho_\mu=\sum_x\mu(x)\ket{x}\!\bra{x}$. Then
+\[
+ \boxed{\displaystyle
+ \frac12\sum_a \tr\!\left(\rho_\mu [A_{B,a},S_p]^*[A_{B,a},S_p]\right)
+ =\Pr_{x\sim\mu}\{f(S_px)|_B\ne f(x)|_B\}.}                        \tag{11}
+\]
+Indeed $A_{B,a}$ is diagonal. Acting on $\ket{x}$ the commutator gives $\ket{S_p x}$ times the difference of two pattern indicators. Exactly two squared differences are one if the patterns differ, and otherwise all vanish. Every phase cancels.
+
+\subsection{Which quantity does each edit estimate?}
+On free inputs $S_p$ can be an on-site modular translation. For an edge edit choose a nonzero offset for each context $(s,t,p_{\rm vertex},q)$ independently of the edge digit $k$, and shift $k$ modulo its allowed count, controlled on the center, east and north data. This has radius one, although only the central digit changes on any basis vector. Averaging the identity over such choices and sites implements the sampling law of Section~\ref{num}. On uniform free inputs the left side uses a normalized trace. On the constrained forward ensemble its weight is the actual $\rho_\mu$.
+
+Take $B$ to be the shell at distance $L/2$ to get the diameter-hit observable for even $L$. Summing (11) over singleton regions instead gives the expected changed-site count. At $L=64$ the six random trials of the first ranking give empirical changed fractions
+\[
+       \frac{629}{6\cdot4096}=0.0256\ \text{(rounded) forward},\qquad
+       \frac{13247}{6\cdot4096}=0.5390\ \text{(rounded) inverse}.
+\]
+The joint code gives $36/(6\cdot4096)$ and $33/(6\cdot4096)$. A shell at radius two measures the joint hit rate because the joint code has no more distant response.
+
+\subsection{Why the controls matter}
+A diameter response for one converter cannot certify that all converters reach far. The ordinary half-shift and identity have identical source and target spaces. They give opposite answers to the diameter test for all widths studied. Theorem B supplies the universal classical statement. Theorem A requires the operator-algebra argument. No quantum circuit simulation or experimental measurement is used in (11).
+
+\newpage
+\section{What the obstruction distinguishes}\label{discussion}
+If Theorem A holds, the image of reversible classical dynamics in the stable quantum group modulo shifts contains a copy of $\mathbb Z_2$. The obstruction concerns an update on the entire observable algebra. Its action on a particular state can look quite ordinary.
+
+\subsection{Why the action on states can look trivial}
+Choose a spatially constant physical configuration. It is fixed, since decoding gives the same pair on every layer. Let $\ket{o_{\rm phys}}$ denote its product vector. For any circuit $C$, including a product of on-site rotations, the output on $C\ket{o_{\rm phys}}$ is
+\[
+        F_G C\ket{o_{\rm phys}}=(F_G C F_G^*)\ket{o_{\rm phys}} .
+\]
+Conjugating a layer sends its disjoint gates to commuting unitaries with bounded neighborhoods. Finite coloring implements them in bounded depth. The identity on the plane is understood on local expectations. Thus every product input, and even every circuit-prepared input, stays in the circuit-trivial state phase. This places the proposed class in the kernel of the map from dynamics to invertible states discussed in \cite{klhthree}. Ordinary shifts also act trivially on product-state phases.
+
+This observation clarifies two changes of resource. With a second copy promised to start in the fixed product configuration, the exchange circuit for $F_G\otimes F_G^{-1}$ implements $F_G$ and restores that one configuration. It does not act identically on all states of the second copy. In the setting of Jones, Sopenko and Thorngren \cite{jst}, stabilization by infinite-dimensional local Hilbert spaces makes a product-preserving QCA trivial. Applied here, their theorem distinguishes that setting from finite-dimensional stabilization. We make no claim about all three-dimensional QCAs.
+
+\subsection{Relation to prior quantum results}
+Haah identifies the target group via blending \cite{haah}. Yang proves nontriviality for chiral prime-dimensional examples and the semion pump and finds many elements of order two \cite{yang}. Kwan, Long and Haah prove nontriviality for the three-fermion QCA \cite{klhthree}. The point here is the permutation realization and the recovery of an arithmetic obstruction from ranks. We have not computed Yang's invariant for $\B_X$. Its order alone cannot identify an anyon theory or distinguish this element from all known classes.
+
+\subsection{Where the proof can be tested}
+The argument relies on a torus chart with uniform spread, a product reference constructed using the exact spaces (3)--(5), and the fixed interaction algebras recovered in (7)--(9). It would be useful to determine which other shifts of finite type admit these steps. The arbitrary-gate conclusion is exact. We have no lower bound for approximate implementation, noise, or a wall allowed to batch two successive arrivals.
+\newpage
+\renewcommand{\refname}{Sources and dependency checks}
+\small
+\begin{thebibliography}{9}
+\bibitem{gu} Qiyuan (Alex) Gu, \href{https://hexagonmath.org/pdf/2612.02449v1}{\emph{A three-dimensional reversible cellular automaton that is not locally reversible}}, Hexagon 2612.02449v1 (2026). See Theorems 1.2--1.3, Lemmas 2.1, 3.1, 3.2 and 4.1, Proposition 3.4 and the explicit matrices in Section 4. The \href{https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/blob/b47ccdad987503d62f0cb27ad22beef27ae33c7c/reversible-cellular-automata/paper/revca.tex}{archived source} fixes the label ordering. Our transfer obstruction uses the same $M$.
+\bibitem{repo} \href{https://github.com/xiaoyanghuangphys-create/3d-CA/blob/24e9dbe19460bce891d8389d8a5952e34dcdb901/output/pdf/reflection.pdf}{\emph{Reversible reflection of constrained classical streams}}, project manuscript, revision \texttt{24e9dbe}, 1 January 2027. Sections 2--3 and the \href{https://github.com/xiaoyanghuangphys-create/3d-CA/blob/24e9dbe19460bce891d8389d8a5952e34dcdb901/ca/algebra.py}{exact matrix checks} provide the identical-sheet cancellation used in Section~\ref{meaning}. This input is independent of the one-copy proof.
+\bibitem{haah} Jeongwan Haah, \href{https://arxiv.org/pdf/2211.02086}{\emph{Invertible Subalgebras}}, Commun. Math. Phys. \textbf{403}, 661--698 (2023). Stable local isomorphism in Section 2, boundary and pumping constructions in Section 3, Theorem 3.15. This identifies the obstruction group. It does not compute the class for Gu's automaton.
+\bibitem{klh} Jeffrey Kwan, David M. Long and Jeongwan Haah, \href{https://arxiv.org/pdf/2609.09317}{\emph{Fermionic quantum cellular automata in 2d are trivial}}, arXiv:2609.09317 (2026). See Proposition 4.65, the proof of Theorem 4.66 and the ungraded paragraph immediately following. This is the external step that treats an initially nonperiodic chart.
+\bibitem{lin} Dehao Lin, \href{https://hexagonmath.org/pdf/2612.11339v1\#page=65}{\emph{Microscopic classification of two-dimensional commuting-projector phases}}, Hexagon 2612.11339v1 (29 December 2026), Section 14, pp.~65--67. This \href{https://hexagonmath.org/2612.11339v1}{recent preprint} describes itself as primarily AI-generated. The endpoint argument and selection of minimal projections here are adapted from it. We give the specialized proof using the exact product (3), without invoking its general classification or assuming rank one alone implies triviality.
+\bibitem{bv} Sergey Bravyi and Mikhail Vyalyi, \href{https://arxiv.org/abs/quant-ph/0308021}{\emph{Commutative version of the $k$-local Hamiltonian problem and common eigenspace problem}}, Quantum Inf. Comput. \textbf{5}, 187--215 (2005). The commuting coefficient algebra decomposition is used in Sections~\ref{row}--\ref{transfer}.
+\bibitem{yang} Bowen Yang, \href{https://arxiv.org/pdf/2610.40235}{\emph{Three-dimensional QCA that are not stably circuits}}, arXiv:2610.40235 (2026), Section 3, especially Proposition 3.11. We use the boundary implication, without evaluating the half-plane index.
+\bibitem{gnvw} D. Gross, V. Nesme, H. Vogts and R. F. Werner, \href{https://arxiv.org/abs/0910.3675}{\emph{Index theory of one dimensional quantum walks and cellular automata}} (2012), Sec.~6.4, in particular (31). We use the diagonal local form and supply the ordered gate construction directly.
+\bibitem{rule} J. W. P. Wilkinson, T. Prosen and J. P. Garrahan, \href{https://arxiv.org/abs/2110.15085}{\emph{Exact solution of the Rule 150 reversible cellular automaton}}, Phys. Rev. E \textbf{105}, 034124 (2022). This concerns the projected one-dimensional dynamics.
+\bibitem{klhthree} J. Kwan, D. M. Long and J. Haah, \href{https://arxiv.org/pdf/2612.04519}{\emph{Nontriviality proof of the three-fermion QCA in 3d}}, arXiv:2612.04519 (2026), introduction and Sec.~1.1.
+\bibitem{jst} C. Jones, N. Sopenko and R. Thorngren, \href{https://arxiv.org/pdf/2608.26456}{\emph{Quantum cellular automata and invertible phases of matter}}, arXiv:2608.26456 (2026), Theorem A, p.~5 and Sec.~4. The local Hilbert spaces in their stabilization can be infinite dimensional.
+\end{thebibliography}
+\normalsize
+\subsection{Reproducibility}
+The companion \href{https://github.com/xiaoyanghuangphys-create/3d-CA/tree/24e9dbe19460bce891d8389d8a5952e34dcdb901}{data revision} fixes all seven original result files. The numerical study uses the identical-sheet code. The quantum proof also applies to Gu's original reflected-pair rule. See \href{https://github.com/xiaoyanghuangphys-create/3d-CA/tree/main/paper/quantum}{the note's source directory} for build instructions, the independent SymPy certificate, and a script that reconstructs the table and figures from the raw masks. Seeds and sampling conventions are recorded in the repository. The commutator interpretation and support medians are secondary analyses of those data.
+\end{document}

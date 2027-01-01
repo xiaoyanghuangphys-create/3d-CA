@@ -1,0 +1,330 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.94in,top=0.92in,bottom=0.96in,headheight=14pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,xcolor}
+\definecolor{ink}{HTML}{122C43}
+\definecolor{sea}{HTML}{00746E}
+\definecolor{clay}{HTML}{AD3F20}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Reversible reflection of constrained classical streams}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus 0.6pt minus 0.6pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.6em}
+\pagestyle{myheadings}
+\markright{\color{sea}\small\sffamily CLASSICAL DYNAMICS \hspace{1em} / \hspace{1em} REVERSIBLE REFLECTION}
+\newcommand{\sect}[2]{\clearpage{\large\bfseries\sffamily\color{sea}#1\quad\color{ink}#2}\par\medskip}
+\newcommand{\sub}[1]{\par\smallskip{\bfseries\sffamily\color{sea}#1}\par\nobreak}
+\newcommand{\captext}[2]{\par{\small\color{ink}\textbf{#1}\enspace #2\par}}
+\newcommand{\fig}[1]{\vspace{4pt}\centerline{\includegraphics[width=\linewidth]{../figures/#1.pdf}}}
+\newcommand{\Tr}{\operatorname{Trd}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\jj}{\mathrm j}
+\newcommand{\kk}{\mathrm k}
+\newcommand{\Tb}{\widetilde T}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{plain}
+{\small\bfseries\sffamily\color{sea} NONEQUILIBRIUM STATISTICAL MECHANICS \hfill 1 JANUARY 2027}\par
+\vspace{9pt}
+{\fontsize{24}{27}\selectfont\bfseries\sffamily\color{ink}Reversible reflection of constrained\\ classical streams\par}
+{\large\color{clay}An order-two boundary obstruction in three dimensions\par}
+\vspace{7pt}
+\fig{cartoon}
+\captext{Figure 1.}{A lower wall receives a plane of correlated symbols and must return the same amount of information on an unconstrained channel. Colored lengths indicate necessary or sufficient transverse reach, schematically. The double wall accepts two independent incident planes and keeps both reflected planes.}
+
+\sub{What could a wall reveal?}
+Prepare two opposing streams. Count their possible messages on a transverse torus, then measure their velocities and a binary current. The capacities agree and the current can be reproduced by independent spins. Now require the wall to return every possible message reversibly in one step. Can each outgoing symbol be determined nearby, with the same requirement on recovery?
+
+\textbf{Result.} Yes for two identical copies. For one copy the required range diverges. For direct conversion on an $L\times L$ torus, let $R_*^{(k)}$ minimize the larger of the two transverse radii over all exact converters for $k$ copies, allowing site-specific rules. We obtain
+\[
+ \left\lceil (L-2)/4\right\rceil \le R_*^{(1)}(L)\le\lfloor L/2\rfloor,
+ \qquad R_*^{(2)}(L)\le\min(2,\lfloor L/2\rfloor).
+\]
+A finite collar with arbitrary independent full memory still has a linear one-copy lower bound up to an additive constant. On the infinite plane our impossibility proof assumes periodic transverse rules. The three-dimensional microscopic variables themselves are unconstrained.
+
+\textbf{Evidence.} We give a proof with an exact arithmetic certificate, then exhibit and invert walls up to $L=64$. Single edits attain the full diameter for two ranking conventions. An ordinary permutation does that too. The universal distinction comes from the strip proof and the finite lifting argument. No numerical optimization over all bijections is asserted.
+
+\textbf{Provenance.} Gu [1] gave the sheet, parameters, strip obstruction, reflected partner, path recutting and layered automaton. The supplied research brief proposed the identical-copy intertwiner, compensated dynamics and finite-wall tests. We verify that proposal, derive the collar and edit consequences, and test them on the full alphabet. This is an AI-assisted computational study. Review here means independent computational agents, without journal peer review.
+
+\sect{1}{The sheet and the capacity of a complete plane}
+At $(i,j)\in\ZZ^2$ store $(s,p,k)$ with $s=(\epsilon,\nu)\in\{-1,1\}^2$ in lexicographic order, $p=0,\ldots,3$ and
+\[
+ 0\le k_{ij}<M_{s_{ij},s_{i+1,j}}[p_{ij},p_{i,j+1}].
+\]
+Call the legal space $X$. The edge goes north and reads the eastern label. Every matrix entry will be a positive integer. Thus arbitrary labels and vertices are possible with all $k=0$. Denote the free planar shift on $\lambda$ letters by $U$. A full shift permits every assignment of its on-site letters.
+
+\sub{Rational matrices}
+Use Gu's constants $h=2^{-25}$, $\theta=1-h^2$, $\gamma=2^{-7}$ and $B=2^{134}(2^{50}-1)$. In the rational quaternion algebra $D$ with basis $(1,\ii,\jj,\kk)$ take
+\[
+ \ii^2=\theta,\quad\jj^2=-1,\quad\kk=\ii\jj=-\jj\ii,\quad e=1+\ii,\quad
+ (J_\rho)_s=e+\rho(\epsilon\ii+\nu\jj+\epsilon\nu\kk).
+\]
+The subscript denotes a column. Write $\Tr(x)=2x_0$, $[a,b]q=aqb$, $a_s=(J_h)_s$, and choose $\Tr(a_s a_t^*)=\delta_{st}$. The pairing is diagonal with entries $(2,2\theta,-2,2\theta)$. Define
+\[
+ b_s=4e a_s^* e,\qquad M_{st}=B^2 J_\gamma^{-1}[a_s,b_t]J_\gamma,\qquad H=\sum_s M_{ss}.
+\]
+The sign characters give invertible $J_\rho$ for $\rho\ne0$. Both letter families are bases since $e$ has norm $h^2$. Over $\mathbb R$ use $\ii=\mathrm{diag}(\sqrt\theta,-\sqrt\theta)$ and $\jj=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$. This identifies $D_{\mathbb R}$ with $2\times2$ matrices and $\Tr$ with ordinary matrix trace. In matrix units the trace-dual tensor is $\sum_{pq}E_{pq}\otimes E_{qp}$. Basis independence gives $\sum_s a_s q a_s^*=\Tr(q)1$. Hence $H$ represents $q\mapsto4B^2\Tr(qe)e$ and has rank one with
+\[
+ \lambda=\tr H=4B^2\Tr(e^2)=8B^2(1+\theta).
+\]
+A free letter needs 372 bits. The unused high codes are excluded.
+
+\sub{Marked periodic paths}
+Fix a row origin, with label words $u,v$ of length $n$ in adjacent columns. Summing over all marked vertex cycles and their parallel edges gives
+\[
+ Z(u,v)=\tr\prod_{j=0}^{n-1}M_{u_jv_j}
+ =B^{2n}\Tr(a_{u_0}\cdots a_{u_{n-1}})\Tr(b_{v_{n-1}}\cdots b_{v_0}).
+\]
+Indeed right multipliers compose in reverse order and $\tr[x,y]=\Tr(x)\Tr(y)$ in matrix units. Thus $Z$ is positive of rank one. For a periodic list $w_c$ of $m$ columns, $\prod_c Z(w_c,w_{c+1})=\prod_c Z(w_c,w_c)$ by cycling the second factors. Columns have independent paths given the labels. Summing yields
+\[
+ |X_{m,n}|=\left(\sum_w Z(w,w)\right)^m=(\tr H^n)^m=\lambda^{mn}=|U_{m,n}|.
+\]
+This counts complete marked sheets. Local letters of $X$ still have overlapping constraints.
+
+\sect{2}{An exact code for two identical sheets}
+Gu's second gap has reversed labels $M_{vu}$. We need $M_{uv}$. Let $\tau$ negate $\jj$ and fix $1,\ii,\kk$. The relations give $\tau(xy)=\tau(y)\tau(x)$. Let $S$ act by right multiplication by
+\[
+ \Omega=\tfrac12(1\otimes1+\theta^{-1}\ii\otimes\ii-\jj\otimes\jj+\theta^{-1}\kk\otimes\kk).
+\]
+This is the trace-dual tensor above. In matrix units it swaps the two right indices and squares to one. Applying $\tau$ first turns $[a_u,b_v]$ into $[\tau b_v,\tau a_u]$. The swap then exchanges the right multipliers. With $s,u$ on the left and $t,v$ on the right set
+\[
+ \begin{aligned}
+ U_0&=B(J_1^{-1}\otimes J_1^{-1})S(J_\gamma\otimes\tau J_\gamma),\\
+ C_{su}&=B^2J_1^{-1}[a_s,\tau a_u]J_1,\quad
+ E_{tv}=B^2J_1^{-1}[\tau b_v,b_t]J_1,\\
+ V&=V_{stuv}=U_0^{-1}(C_{su}\otimes E_{tv}).
+ \end{aligned}
+\]
+Consequently $VU_0=M_{st}\otimes M_{uv}$ and $U_0V=C_{su}\otimes E_{tv}$. Similarity alone would not produce a code. The finite certificate in \texttt{ca/algebra.py} constructs all entries by rational inversion and exact multiplication. It clears the inverse denominator, tests positive numerators and zero remainders, and checks both products for all 256 quadruples. Bit lengths are 368--369 for $M$, 367--369 for $C,E$, 180--181 for $U_0$ and 550--554 for all 65,536 entries of $V$.
+
+\sub{Zero-based indexing for $\Phi$ and its inverse}
+Tensor vertices are $4p+q$. For simultaneous edges use the first digit times the second radix plus the second digit. In a product $AB$ from $p$ to $q$, intermediate $v$ and digits $l,r$ have index
+\[
+ \sum_{d<v} A_{pd}B_{dq} + l B_{vq}+r.
+\]
+Subtract successive interval widths until the remainder fits, then take quotient and remainder. This convention fixes every bijection below.
+
+Split the joint edge in row $j$ as $V_j U_0$. Join the preceding $U_0$ to $V_j$, placing the new start at row $j$. Separate this edge into $C$ for the left column and $E$ for the right. In each column pair $C$ from the right gap with $E$ from the left gap. Prefix their joint edge index by the total multiplicity for earlier label pairs. The resulting adjacency matrix is
+\[
+ G=\sum_{s,u} C_{su}\otimes E_{su}=U_0(H\otimes H)U_0^{-1}=mn^{\mathsf T}.
+\]
+Use row gcds $m_p$ and their common primitive row $n$. Split the index of $p\to q$ by $n_q$ into outgoing $l$ and incoming $r$. Each vertex $p$ now carries independent outgoing $l$ and incoming $r$ from its predecessor. Split $\sum_{d<p}m_dn_d+l n_p+r$ by $\lambda$ to give registers $(a,b)$. All $\tr G=\lambda^2$ symbols occur freely.
+
+
+\sect{3}{Why the same trick fails on a single sheet}
+\sub{Recovering every input of the double}
+Combine the free digits as $\lambda a+b$, locate the vertex interval and divide the offset by $n_p$. For consecutive vertices restore the edge by joining the outgoing and next incoming digits. Locate its label-pair interval and extract $C,E$ by division. Pair the $C$ on the left with $E$ on the right of each gap, split $U_0 V_j$, rejoin $V_j$ to the following $U_0$, and unpack the two original edges. The labels from each column serve both adjacent gaps. Every step exactly undoes its partner, including at a coincident periodic neighbor.
+
+Encoding needs the two incident gaps at rows $-1,0$ after recutting, hence original steps $-2,-1,0$ and their endpoints. Decoding needs recut edges at rows $0,1$ of the two columns of the gap. The forward and inverse windows are respectively
+\[
+ [-1,1]\times[-2,1],\qquad [0,1]\times[0,2].
+\]
+\textbf{Example.} Take both sheets identically $(0,0,0)$. Every interval starts at zero, so both outputs vanish. On a $5\times5$ torus set the second sheet's edge at $(0,0)$ to 1. The first split gives intermediate 0, digits $(0,1)$. The $U_0$ digit enters row 1, where the product index becomes $V_{0000}[0,0]$. Its quotient and remainder by $E_{00}[0,0]$ go to columns 0 and 1. The final split changes just $(0,1),(0,2),(1,1),(1,2)$. For instance $(0,2)$ now holds $(0,770037721365035276731858419909)$. The complete digits and reverse check are in \texttt{results/exact.json} and \texttt{ca/verify.py}.
+
+\sub{Gu's strip test, first step [1, Lemma 3.1]}
+We give the obstruction because the numerical evidence cannot replace it. Suppose that after grouping $a\times b$ sites, $X$ times a full track of size $c$ per block has a local conjugacy to a full shift. Both maps commute with blocked translations. Bound both radii by $r\ge1$ in coarse units. Put $W=2r+1$. Start with constant labels and vertices, zero edges and constant full track. Use coarse vertical period $n$. Free coarse columns $0,\ldots,W-1$, prescribing labels $u$ at fine column 0. Outside, keep the background except for labels $v$ at fine column $aW$. Each word has $bn$ letters. Zero exterior edges impose no further conditions. There are
+\[
+ c^{Wn}\lambda^{bn(aW-1)} Z(u,v)
+\]
+fillings. Indeed summing the intermediate words evaluates $Z^{aW}$, and $Z$ has rank one and trace $\lambda^{bn}$.
+
+The image can vary only in coarse columns $[-r,W+r]$. Inverse tests on columns $\le0$ use just the left unknowns $[-r,r]$ and fixed background. Tests on columns $\ge W$ use $[W-r,W+r]$ and fixed background. These intervals partition the unknowns. No test is needed in the interior because the inverse is legal on every full input. Thus the two counts multiply.
+
+\sect{4}{The rational obstruction and its certificate}
+Each side has a finite alphabet of strip rows. A test at one row reads $2r+1$ rows and its prescribed block $\xi$ or $\eta$ of $b$ letters. Use a directed graph on $2r$ consecutive rows, joining prefix to suffix when the test passes. Periodic fillings correspond bijectively to marked closed walks, also for $n<2r+1$ because the overlaps force periodic consistency. Dividing the left transfer matrices by $c^W\lambda^{b(aW-1)}$ yields rational matrices with
+\[
+ Z(u,v)=\tr(P_{\xi_1}\cdots P_{\xi_n})\,\tr(Q_{\eta_1}\cdots Q_{\eta_n})
+\]
+for every $n$. A scalar rank-one factorization at each fixed length is a much weaker requirement.
+
+\sub{Why the traces cannot exist [1, Lemma 3.2 and Proposition 3.4]}
+The reduced norm is $x_0^2+x_2^2-\theta(x_1^2+x_3^2)$. Since $2^{50}-1\equiv3\bmod9$, $v_3(\theta)=1$. A nonzero rational sum of two squares has even valuation at 3. Clear denominators, remove common powers of 3 and reduce modulo 3 to see this. Thus the norm vanishes only at zero. Conjugate divided by norm supplies an inverse, so $D$ is a division algebra.
+
+For the block products $A_\xi=a_{\xi_1}\cdots a_{\xi_b}$ and $B_\eta=b_{\eta_b}\cdots b_{\eta_1}$ fix all letters except the first. Each resulting family remains a basis since multiplication by the fixed suffix is invertible. Set $P(A_\xi)=B^{-2b}P_\xi$ and $Q(B_\eta)=Q_\eta$ on these bases and extend rationally. By multilinearity the two trace series obey
+\[
+ \tr\!\left(\prod_i P(x_i)\right)\tr\!\left(\prod_i Q(y_i)\right)
+   = \tr[x_1\cdots x_n,y_n\cdots y_1]
+\]
+for every tuple in $D$. Write $P_0=P(1), Q_0=Q(1)$. Every positive power of $P_0\otimes Q_0$ has trace 4. Its polynomial $\det(1-tP_0\otimes Q_0)$ equals $(1-t)^4$ by the formal trace logarithm. Thus for large $k$ the stabilized images $A=\mathrm{im}\,P_0^k$ and $B'=\mathrm{im}\,Q_0^k$ satisfy $\dim A\dim B'=4$.
+
+For $x\ne0$ insert the word $1^k x1^k x^{-1}$ on the left and all units on the right. Repeating that word forces every positive power of
+\[
+ (P_0^kP(x)P_0^kP(x^{-1}))\otimes Q_0^{2k+2}
+\]
+to have trace 4. Its rank is at least four and at most $\dim(P_0^kP(x)A)\dim B'$. Equality makes the compressed map onto $A$ invertible. Evaluating it on one fixed nonzero vector embeds $D$ linearly into $A$. Reversing sides gives $\dim B'\ge4$ as well, impossible.
+
+\textbf{Certificate and control.} The exact code checks the residues, both bases, positivity and ranks. The proof covers all word lengths. Over $M_2(\QQ)$ zero divisors invalidate the inverse insertion and $P(x)=x,\ Q(y)=y^{\mathsf T}$ work by matrix units. The suite checks this split control on all length-two basis tuples.
+
+\sect{5}{The microscopic update and the stable class}
+Each height stores two full registers $w_z=(a_z,b_z)=\Phi(x_z,y_z)$. Read $+z$ as up. Set
+\[
+ (Fw)_z=\Phi(x_z,y_{z+1}),\qquad (Pw)_z=(a_{z+1},b_z),\qquad
+ T=P^{-1}F,\qquad \Tb=F\otimes S_\uparrow.
+\]
+The last rule has an additional full register $r'_z=r_{z-1}$. Its other coordinates decode to $x'_z=x_z$ and $y'_z=y_{z+1}$. Invert $F$ by taking $y_{z-1}$, $P$ by taking $a_{z-1}$ and $S_\uparrow$ by taking $r_{z+1}$. Thus $T^{-1}=F^{-1}P$. Each bulk map and inverse reads at most $[-1,2]\times[-2,3]$ transversely and one layer each way vertically. In $T$ the shifted first output uses the deterministic interval order of Section 2.
+
+\sub{Equivalence of single updates}
+Allow fixed rectangular blocking, idle unrestricted finite factors and periodic circuits of bounded-depth layers of disjoint bounded-diameter permutation gates. Bounds in fine units do not depend on system size. A partial shift translates independent full subregisters by fixed lattice vectors after an on-site identification. For the quotient also allow those shifts. Compare by stacking, identifying systems after stabilization, with a map trivial if built from allowed operations. Precisely, $A\sim B$ when $A\otimes B^{-1}$ is trivial after blocking and stabilization. For the stronger circuit comparison omit shifts. In either case all assignments, including every value of an idle register, must work.
+
+The identity $\Tb=(P\otimes S_\uparrow)(T\otimes\id)$ costs only swaps. Exchange $a_{z+1}$ with $r_z$ for every $z$, then $a_z$ with $r_z$ on site. Cross-bond gates use disjoint wires and can be colored by parity on the line or an even ring for site-disjoint layers. An odd cycle needs at most three colors. This gives a stable circuit equivalence for one step. It does not identify powers or transport histories.
+
+For any periodic reversible full-shift local map $Q$ the product $Q\otimes Q^{-1}$ is a circuit. With $D_0$ the exchange of the copies it equals
+\[
+ (Q\otimes\id)D_0(Q^{-1}\otimes\id)D_0 .
+\]
+Conjugate the individual on-site exchanges. Each changes only the forward neighborhood of its original support, with controls in a further bounded neighborhood by locality of both rules. Enlarging to include the controls makes a finite permutation, since it is an involution fixing the exterior. These permutations commute and admit a periodic finite coloring. Thus conjugating a circuit by $Q$ preserves circuit triviality, and conjugating a partial shift preserves stable triviality modulo shifts by adjoining an idle copy with inverse change of coordinates.
+
+For two copies decode both pairs, then apply $\Phi$ to the two $x$'s and separately to the two $y$'s. This is such a $Q$ on full registers. It turns two copies of $\Tb$ into stationary wires and two pairs of opposite free shifts, hence a circuit. The same conclusion follows for stabilized $T$. Stacking is commutative by exchanges and the inverse identity supplies inverses. The next section proves that one copy survives even in the quotient allowing ordinary shifts. Order two concerns stacking, without any microscopic period-two prediction.
+
+
+\sect{6}{What is left at a cut?}
+\sub{Survival modulo ordinary shifts}
+Here is Gu's use of Kari's cut [1,2]. For vertical radius $r\ge1$ in both directions let $\mathcal R_r(A)$ record inputs on $[0,2r)$ and outputs on $[-r,r)$ of all bulk histories of one step. Regard each height stack as one planar letter. For two rules of radius at most $r$,
+\[
+ \mathcal R_{2r}(BA)\simeq \mathcal R_r(A)\times\mathcal R_r(B).
+\]
+Indeed the long input determines middle layers $[r,3r)$ via $A$, and the long output determines $[-r,r)$ via $B^{-1}$. Use the first with inputs $[2r,4r)$ and the second with outputs $[-2r,0)$. Conversely the combined middle data recover the omitted layers by $A^{-1}$ and $B$. Any two records coexist by splicing their realizing middle configurations at $r$, taking the $A$ witness above and the $B$ witness below. The middle alphabet is full.
+
+After a common rectangular grouping, periodic gate layers reduce to partial shifts and on-site gates. Move the residue wires of each translated gate into a common cell at its anchor, permute there, and restore them. Distinct orbits occupy disjoint residue sets including idle wires. Grouped translations are residue permutations with fixed offsets. Each elementary cut is full up to conjugacy since it records independent wire layers with repetitions and removable transverse translations. Pad the circuit by identities to a power of two and double $r$ at each composition. Some grouped cut must therefore be full. Idle factors contribute only full shifts.
+
+For $F$ group $a\times b\times c$ and write $p=rc$. Decode the records. The independent $x$ layers are $[-p,2p)$ and $y$ layers $[1-p,2p)$. Pair equal heights to leave precisely $x_{-p}$ and full registers. This contradicts Sections 3--4 even with stabilization. Since $P$ and the separate return shift are ordinary, both $T$ and $\Tb$ survive. Together with Section 5 this proves exact order two.
+
+\sub{A direct lower wall at $z=0$}
+In the half-space $z\ge0$ keep all $x$, take $y'_z=y_{z+1}$, $r'_{z+1}=r_z$, and fill $r'_0=f(y_0)$. The inverse uses $f^{-1}(r'_0)$ and reverses the translations. For two copies take $f=\Phi$ acting jointly. The two return letters are the two registers of its output and the inverse uses both. A one-copy direct periodic local $f$ contradicts the strip test.
+
+For $T$, write $(\alpha_z,\beta_z)=\Phi(x_z,y_{z+1})$ for $z\ge0$. Give $b'_z=\beta_z$, $a'_{z+1}=\alpha_z$ and $a'_0=f(y_0)$. Read the last equation backwards, then apply $\Phi^{-1}$ to $(a'_{z+1},b'_z)$ to recover all other data. In the stabilizing swap circuit omit precisely the crossing pair $(a_0,r_{-1})$. The unpaired $a'_0$ passes to $r'_0$ by the on-site swap. All other outputs then agree with the ballistic wall.
+
+\sect{7}{Memory and the finite-size lower bound}
+A wall is a bijection on the whole half-space with a finite forward and inverse neighborhood. At heights $z\ge h_c\ge1$ the output is exactly one bulk step. The lower collar can use arbitrary extra finite independent memory at each transverse site, with the same factors before and after. Allow idle bulk tracks. Require periodic transverse tables in infinite volume, including the inverse. A finite time schedule can vary these maps by phase if each phase is itself such a step. These assumptions impose no clean initial memory.
+
+\sub{Freeze only independent tail data}
+Write $l=h_c$. For $\Tb$, outputs at $z\ge l$ fix the inputs $x_{\ge l},y_{\ge l+1},r_{\ge l-1}$. Fix these to compatible periodic constants. The remaining inputs are the $l$ encoded pairs below $l$, the one extra $y_l$, the $l-1$ free $r$ planes and memory. The remaining outputs are $l$ triples of full registers and memory. Arbitrary low outputs extend with that same fixed tail and the inverse must restore the fixed inputs. This proves a stable planar bijection from one $X$ times full factors to full factors. Forming or extracting the mixed layer $l$ adds at most two to each transverse radius in encoded coordinates.
+
+For $T$ high outputs fix $(\alpha_z,\beta_z)$ for $z\ge l$ and $\alpha_{l-1}$. The remaining input parameters are $y_0$, the $l-1$ intermediate pairs below $l-1$, and $\beta_{l-1}$. These are free because the change to $y_0$ and all intermediate pairs is invertible on the half-space. Outputs are $l$ encoded pairs. Retain memory on both sides as before. Translating between these parameters and actual inputs costs at most four in either direction by one decoding and one encoding. Idle tracks just append low full layers. Thus both reductions contradict Section 4 for one copy. A direct double wall exists with bounded radii also in encoded coordinates.
+
+\sub{Lifting arbitrary tables on a finite torus}
+Use periodic $\ell_\infty$ distance. Define $R_*^{(k)}$ over \emph{all} bijections $X_L^k\to U_L^k$ with $X_L=X_{L,L}$, using the least common input radius for all output sites and for the inverse. Allow different lookup tables at each site. In fact suppose a stable one-sheet bijection as above has radius $R$ with $4R+2<L$. Repeat its tables with period $L$. A plane input to either composition is needed on a square of radius $2R$. This square with a one-site halo embeds without collision. For $X$ copy the inner symbols and halo labels and vertices, choose all other labels and vertices arbitrarily and put all exterior indices equal to zero. Each inner edge sees its original east and north data. Every exterior edge is legal by positivity. Full registers extend arbitrarily.
+
+The lifted inverse produces legal $X$ because a single edge check reads full data within $R+1$, also embeddable. Both compositions are identities at every center by the completed patches and the torus identities. Blocking by $L$ contradicts Section 4. Counting supplies the diameter upper bound, and Section 2 supplies the double upper bound. This proves the bounds on page 1. In a collar of encoded radius $D$ substitute $R\le D+2$ for $\Tb$ or $D+4$ for $T$, giving the respective additive losses.
+
+
+\sect{8}{From a radius to a measurable response}
+\sub{Single-site interventions}
+Suppose two legal sheets agree through radius $r+1$ about a probe. Zero each index outside radius $r$, one at a time. Change labels and vertices beyond $r+1$ to their targets. Every retained edge uses only sites through $r+1$, while outside edges with zero index remain legal. Restore the exterior indices individually. This connects the inputs by legal single-site edits strictly outside $r$. Full factors admit direct edits. This proof also works with wrapped balls.
+
+For a particular exact wall let $R\ge2$ be its least common radius. In some direction a pair agrees through $R-1$ about a site whose output differs. Use $r=R-2$. At some edit that output must change, so a single legal edit reaches at least $R-1$. The cases $R\le1$ are trivial for nonconstant bijections. Thus at least one direction of a direct single-copy wall has a distant response at large $L$. Neither the direction nor a probability of observing it is specified.
+
+\sub{An explicit finite wall $f_L$}
+Equal counts guarantee existence, but a simulation needs random access to the bijection. Our polynomial algorithm never visits the alphabet. Start the columns and rows at the marked origin, advancing cyclically. Put the most significant digit first. Given words $u,v$ write $A_j=M_{u_jv_j}$. Rank the path by starting vertex $p_0$ with block widths $(A_0\cdots A_{L-1})_{pp}$. For the chosen start define
+\[
+ f_j(q)=(A_{j+1}\cdots A_{L-1})_{q p_0},
+ \qquad f_{L-1}(q)=\mathbf 1_{q=p_0}.
+\]
+At row $j$ with vertex $p_j$ add
+$\sum_{a<p_{j+1}} A_j[p_j,a]f_j(a)+k_j f_j(p_{j+1})$.
+The running rank first skips smaller next vertices, then smaller parallel edges. Inversion selects the interval and divides by the nonzero continuation count to obtain the edge and the next rank. The forced final return includes its parallel edges. For length one this simply ranks diagonal entries by vertex and then edge.
+
+Combine gap ranks $r_c$ in bases $Z(w_c,w_{c+1})$ by repeated multiply-add. Unpack the same integer into bases $Z(w_c,w_c)$ with digits $d_c$. Section 1 guarantees equal ranges. Each column now has a pair $(w,d)$ to rank lexicographically. For a prefix of length $\ell$ with diagonal matrix product $P_\ell$ the whole block has size
+\[
+ \tr(P_\ell H^{L-\ell}).
+\]
+Skip smaller letters using these widths and add the final $d$. The empty prefix has size $\lambda^L$. Write this rank as $L$ base-$\lambda$ digits, including leading zeros. Decode by reading each integer, selecting prefix intervals, recovering all words and diagonal ranks, reversing the mixed-radix change and unranking each path. The code uses balanced product trees and $H^t=\lambda^{t-1}H$ for $t>0$. A second convention moves the origin to $(L/2,\lfloor L/3\rfloor)$ for the tested even widths and reverses the final digits within each column. Neither choice changes invertibility.
+
+\sect{9}{Partitioning quench and the hidden sector}
+Use the ballistic representative. Read $d_z$ as the high bit of the label of $y_z$ and $u_z$ as the parity of $r_z$ at a fixed transverse site. Both are local observables of full registers. Then
+\[
+ d_z(t)=d_{z+t}(0),\quad u_z(t)=u_{z-t}(0),\quad n_z=d_z+u_z,\quad
+ j_{z+1/2}=u_z-d_{z+1}.
+\]
+Substitution gives $n_z(t+1)-n_z(t)=j_{z-1/2}(t)-j_{z+1/2}(t)$. Prepare independent lower and upper halves, with $(\Pr d,\Pr u)=(.15,.70)$ for $z<0$ and $(.80,.20)$ otherwise. Draw all other label bits and vertices uniformly, then each index uniformly conditional on its endpoints. Use uniform return letters within each parity and an independent stationary $x$ from unbiased labels. This legal ensemble need not be uniform on complete sheets. The junction mean is $.70-.80=-.10$ until the incoming distributions change. Grouping the transverse torus into one cell gives two opposite shifts of equal alphabet size by Section 1. Their Welch indices are reciprocal, so the information ratio is one [5]. Occupation current depends on the state. All functions of $x_z$ retain memory indefinitely.
+
+\fig{transport}
+\captext{Figure 2.}{Each pixel averages 64 lanes of an $8\times8\times64$ periodic system. Height zero is array index 32. Dashed lines are the predicted steps, displaced by one site for the downward term of the bond current. Only the central window is shown. The second junction cannot reach it by step 15.}
+
+\sub{A projection to staggered Rule 150 [6]}
+Let $\sigma_{2z}=d_z\oplus u_z$ and $\sigma_{2z+1}=d_{z+1}\oplus u_z$. XOR each even spin with both neighbors to get $d_{z+1}\oplus u_{z-1}$, then update odds using the new evens to get $d_{z+2}\oplus u_{z-1}$. These are the translated streams. Adjacent spin differences are alternately $\Delta d$ and $\Delta u$ under XOR, giving oppositely moving walls. On a ring the XOR of all spins vanishes. Conversely choose $d_0$ and integrate the even-bond differences to recover $d$, then $u$. Even total parity ensures closure, with two lifts related by global complement. Each wall species is even. The projection erases the transverse data.
+
+At all 65,536 lane-times the complete decoded prediction and ordinary counterflow bits agreed, with 61,440 continuity checks and 131,072 projected spin checks. The junction received 707 upward and 841 downward ones in 1,024 independent pairs from distinct incoming sites. Counts at $j=-1,0,1$ were $253,652,119$. The mean $-0.13086$ has sample standard error $0.01839$, versus $\sqrt{(.70\cdot.30+.80\cdot.20)/1024}=0.01901$. The difference from prediction is about 1.6 predicted standard errors.
+
+\sect{10}{Reflection in a finite slab}
+Simulate nine planes of width 16 with the bottom converter $f$ and the far face $y'_8=f^{-1}(r_8)$. In the interior translate complete planes and retain all $x$. The inverse restores $y_0=f^{-1}(r'_0)$ and $r_8=f(y'_8)$ and shifts back all remaining data. We update in decoded coordinates, materializing and checking every encoded plane for the constrained runs. For the controls use free planes with the same velocities. One ordinary wall returns each site unchanged. The other translates by half the width in $i$, an exactly reversible but deliberately long-ranged operation.
+
+At $t=0$ change one legal edge at $(8,8)$ in $y_3$ by half its allowed count rounded down, modulo the count. In the ordinary controls change one free digit by $\lambda/2$ modulo $\lambda$. The perturbations match in position, timing and fractional index change. They need not have equal numerical values. Use identical first constrained copies across maps, and in the joint run draw an independent second copy, unchanged between histories. Compare both full output registers. The physical local preparation of an edge change can use the bounded encoder. All quoted radii for direct conversion refer to the decoded incident sheet.
+
+\fig{response}
+\captext{Figure 3.}{Outgoing plane at $t=4$ on a periodic $16\times16$ grid, $i$ right and $j$ up. Each colored site differs between the two histories. The circle marks the source. Reach is the largest periodic Chebyshev distance from it. The two ordinary controls have the same unconstrained alphabet and different reaches.}
+
+The difference traveled down to $y_0$ at $t=3$, appeared only in $r_0$ at $t=4$, and translated unchanged to $r_3$ at $t=7$. The earliest contact with the far conversion is step 13. Reversing seven steps restored both complete inputs in all five comparisons. A response with one changed site can have maximal reach. Counting changed sites alone is insufficient.
+
+\sub{Exact checks preceding interpretation}
+For $1\times1,1\times7,2\times1,2\times2,3\times8,8\times3,5\times5$ we used zero, maximal and random legal indices and independent full letters at both extremes or random. All 21 groups passed both compositions for $\Phi$ and both finite ranking conventions. Explicit vertex-cycle sums checked 272 word pairs at lengths 1 and 2. The suite checked 262,144 first and last product indices. Exchanging east labels, setting an edge index equal to its exclusive bound, mispairing $U_0$ with its own row and supplying free digit $\lambda$ were all detected. Independent bulk histories from both directions on three periodic shapes passed 1,152 forward or reverse updates and 192 comparisons with the swap circuit, using 32 steps each way.
+
+\sect{11}{Which ranges were measured?}
+\fig{radius}
+\captext{Figure 4.}{Direct conversions on transverse tori. Left, proven bounds on the minimum of the maximum forward and inverse periodic Chebyshev radii. Right, farthest single-site responses for five fixed maps. Both rank conventions and the ordinary half-shift coincide. Every marker attains its map's analytic upper bound in each direction, so each such map's radius is exact at that width. No minimizer search was performed. Lines connecting markers guide the eye.}
+
+For each width, map and direction, we drew $N$ independent backgrounds and random edits. Constrained draws use uniform independent labels and vertices with conditional uniform edges. Change one edge or free digit by a uniform nonzero modular displacement. The joint run edits the first input, keeping its independent partner. Add one zero and one maximal background, four preselected corner or center probes including low-bit changes, and two paired probes per group. Total 1,260 records. Paired probes retain a ball of radius $L/4$. Constrained exteriors have zero indices with fresh labels and vertices beyond the halo. Free exteriors use fresh letters beyond the halo and a bit flip at the antipode. A paired hit means the central output changes.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$L$ & $N$ & Rank & Reordered & Joint & Rank paired hits (of 2)\\
+\midrule
+\csname @@input\endcsname trials.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\captext{Table 1.}{Forward / inverse counts. The first three map columns count random edits attaining each map's upper bound among $N$ trials per direction. Paired probes are separate. Raw masks, nulls and running maxima accompany the paper.}
+
+Every random group reached its maximum by trial two. Restricting to $L\ge16$ preserves the exact sampled ratios $R/L=1/2$ for the rank maps and $R=2$ for the joint map. No exponent was fitted. For $L=64$ the rank forward and inverse hit fractions $6/6$ and $5/6$ have nominal 95\% Wilson intervals $[.610,1]$ and $[.436,.970]$. These intervals concern this sampling law only. Of 100 paired probes 41 were null, including all 20 identity probes, 18 joint probes and three reordered inverse probes. Targeted maxima carry no sampling interval.
+
+
+\sect{12}{Sensitivity, interpretation and limits}
+\sub{Why a single demonstration can mislead}
+After the main run we separated the effects of origin and output order. At $L=64$ we reset a maximal edge to zero at $(63,63)$ on a fresh background. For the ordinary ranking the response was confined to the edited site, or reached one site away with reversed digits. Moving the origin to $(32,21)$ produced reach 32 in either order. A central low label-bit change on a zero-edge sheet changed 186 sites at the original origin and 4,096 at the moved origin. The joint response reached one site away and changed six sites. A central vertex-bit change gave counts 97, 118 and 5, respectively. Thus even the support area can depend strongly on the convention.
+
+The extra run reset the maximal-input seed to 731902 at each width. The main run varied seeds with width and mode. For label and vertex trials seed $100L$ generated the first zero-edge plane then the independent joint companion, reused for the maximal input. A sequential search on the default rank map began at the last site of a maximal input, jumping backward by the missing distance to diameter after each trial. At all widths the forward reaches were $(0,L/2)$ and inverse reaches $(1,L/2-1,L/2)$. All 75 factorial records and 25 sequential probes are saved separately. The principal sweep took about 69 seconds on the original Apple silicon host, including 54 seconds at width 64. The additional sweep took 13 seconds. We used fewer independent trials at large widths. Wall range is a spatial property independent of the time our serial ranking algorithm takes.
+
+\sub{What the result leaves open}
+Any fixed local change of planar coordinates with local inverse costs only a bounded additive radius. Memory that grows in size but remains a product of finite on-site alphabets for each torus is still a full factor after blocking, so the same lift applies. A growing number of local substeps can instead accumulate macroscopic reach. A promised blank register, a constrained resource that supplies another sheet, an approximate decoder or a stochastic loss of information changes the invertibility problem. There is no thermodynamic entropy-production conclusion. Aperiodic infinite-plane tables are outside the strip proof. A wall for two bulk steps at once is also a different task. For example two successive arrivals can be converted together by $\Phi$ into two return layers. Our result does not demand spontaneous period doubling.
+
+An observer measuring only occupations, velocities or currents could see the ordinary gas. To test a chosen wall one needs paired interventions, access to full outputs and, potentially, control of the inverse. Proving that every exact wall has a distant response requires the strip argument. The transferable claims for $T$ are its stable class, single-copy obstruction and double wall. We do not assign to its repeated dynamics the quench or integrability of the ballistic representative.
+
+\sub{A discrete higher-dimensional realization}
+Put a copy of the three-dimensional full register array at each fourth coordinate. On adjacent layers implement $Q\otimes Q^{-1}$ by the exchange construction in Section 5. Apply these oriented pairs on even bonds and then odd bonds. Interior maps cancel, leaving $Q$ at the low face and $Q^{-1}$ at the high face. For $Q=\Tb$ this is a classical permutation endpoint of the construction in Long and Else [8, Sec. III.B]. No continuous path, localization or obstruction against arbitrary quantum gates follows.
+
+\sect{13}{Context and reproducibility}
+Kari's decomposition [2] in dimensions one and two motivates the question answered negatively in three dimensions by Gu [1]. Gu's product with a reflected sheet is a crucial precedent. Reflecting one infinite sheet moves sites arbitrarily far. The identical-copy recoding needs its own positive integral factorization. The wider theory of direct factors already predicts full-shift periodic counts [3]. Permitting enlarged intermediate alphabets with restricted initial states [4] changes the gate problem. We use the term gas to describe moving constrained channels, without assuming a collision circuit of independent local particles.
+
+Torus lifting has precedent in quantum locality arguments [7]. Our lift needs an explicit classical legality extension. Swap drives can realize anomalous boundary permutations [9]. Haah's boundary algebra [10] uses quantum operator subalgebras and blending, whereas the present obstruction concerns classical symbolic conjugacy. The proof does not promote the latter to an operator-algebra invariant. The independent literature report gives additional comparisons and the limits of the priority search.
+
+\sub{Replaying the results}
+The preproduction protocol is commit \texttt{a60d1e5}. In the pinned environment run \texttt{make fast} for the certificate and small replays or \texttt{make full} to recreate the run, figures, table and PDF. The witness checker takes \texttt{--all} to replay every primary record. Column $i$, row $j$ corresponds to bit $iL+j$ in a support mask. The quench and bulk tests use seeds 832902 and 832903. The main sweep starts at 731902, advances by 10,000 per width and 100 per mode, and continues across directions. The slab uses 731902. See \texttt{config.json}, \texttt{results/}, \texttt{CLAIMS.md} and \texttt{reviews/} for the audit trail. Inputs are generated locally. No external code or data are needed beyond the environment and build tools.
+
+\sub{Selected sources}
+{\small
+[1] Q. (Alex) Gu, \href{https://hexagonmath.org/pdf/2612.02449v1}{A three-dimensional reversible cellular automaton that is not locally reversible}, Hexagon v1, Theorems 1.2--1.3, Lemmas 3.1, 3.2 and 4.1, Sections 4--5. See also \href{https://github.com/fireflySentinel-experiments/wp-open-math-problem-llm-experiment/blob/b47ccdad987503d62f0cb27ad22beef27ae33c7c/reversible-cellular-automata/paper/anc/verify_revca.py}{the reflected-pair implementation}.
+
+[2] J. Kari, \href{https://doi.org/10.1007/BF01201813}{Representation of reversible cellular automata with block permutations}, Math. Systems Theory 29, 47--61 (1996).
+
+[3] T. Meyerovitch, direct topological factorizations, \arx{1407.8343}, Theorem 3.10.
+
+[4] J. Durand-Lose, \href{https://www2.math.ethz.ch/EMIS/journals/DMTCS/pdfpapers/dmAA0110.pdf}{Representing reversible cellular automata with reversible block cellular automata}, DMTCS Proc. AA (2001), Theorem 7.
+
+[5] D. Gross, V. Nesme, H. Vogts and R. F. Werner, index theory, \arx{0910.3675}, Section 7.4.
+
+[6] J. W. Wilkinson, T. Prosen and J. P. Garrahan, Exact solution of the Rule 150 reversible cellular automaton, Phys. Rev. E 105, 034124 (2022), \arx{2110.15085}.
+
+[7] M. B. Hastings, torus trick, \arx{1305.6625}, Section V.
+
+[8] D. M. Long and D. V. Else, Topological Phases of Many-Body Localized Systems: Beyond Eigenstate Order, \arx{2408.00825}, Eq. (10).
+
+[9] H. C. Po et al., \href{https://doi.org/10.1103/PhysRevX.6.041070}{Chiral Floquet phases of many-body localized bosons}, Phys. Rev. X 6, 041070 (2016).
+
+[10] J. Haah, Invertible subalgebras, \arx{2211.02086}, Theorem 3.15.
+}
+\end{document}

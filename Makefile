@@ -12,6 +12,7 @@ data:
 	$(PYTHON) -m ca.bulk
 	$(PYTHON) -m ca.slab
 	$(PYTHON) -m ca.study
+	$(PYTHON) -m ca.sensitivity
 	$(PYTHON) check_witness.py
 figures:
 	$(PYTHON) analyze.py

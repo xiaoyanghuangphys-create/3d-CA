@@ -76,7 +76,7 @@ def radii(get):
         a.grid(axis='y',color='#dce4ea',linewidth=.6)
         a.set_axisbelow(True)
     ax.set_ylabel('Radius in lattice sites')
-    ax.set_title('A   Minimum over all exact walls',loc='left')
+    ax.set_title('A   Minimum over direct exact walls',loc='left')
     bx.set_title('B   Measured maxima for fixed maps',loc='left')
     x = np.arange(4,65)
     ax.fill_between(x,np.ceil((x-2)/4),x//2,color='#f4d6c5')

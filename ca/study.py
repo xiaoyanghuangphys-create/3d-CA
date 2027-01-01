@@ -66,7 +66,7 @@ def inputs(name,inverse,L,seed,mode):
     b = tuple([col[:] for col in x] for x in a)
     if mode=='paired':
         # Independent filling outside a ball about a probe. Retain labels and
-        # vertices in its halo, zero the seam indices to make the splice legal.
+        # vertices in its halo. Zero every exterior edge, including the halo.
         for z in range(nc):
             fresh = draw()
             for c in range(L):

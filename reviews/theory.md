@@ -92,3 +92,11 @@ for name,X in zip('CEMUV',[list(C.values()),list(E.values()),list(M.values()),[U
 ```
 
 </details>
+
+## Manuscript recheck · 1 January 2027
+
+**PASS for the classical theory.** Reviewed `paper/reflection.tex` at SHA-256 `c7cb18f60dee4d1a8ea03e5975c5544a5f5e92802458f449cbca968601709333`, verified by `shasum -a 256 paper/reflection.tex`. The initial draft reviewed began `73a6a8cc`. I compared its replacement line by line and checked the final proof against the algebra, local conversion, ranking, bulk and slab source.
+
+- **Minor, resolved.** Section 5 now specifies the stacked inverse criterion, periodicity of the conjugating rule, and odd-cycle coloring. Section 10 now identifies the defective edge as one at its exclusive upper bound. The collar reduction, two-step exception and memory qualifications retain the scope audited above.
+- **Recheck passed.** In the pinned environment I ran `python -c 'from ca.verify import trips, endpoints, enumeration, negatives; print(trips(), endpoints(), enumeration(), negatives())'`. This reproduced the four-site example and its digit at (0,2), 21 round-trip groups, 262,144 endpoint checks, 272 short word pairs and all four rejected defects. The ranker uses the stated continuation counts and diagonal prefix trace. With a transverse plane as one alphabet, the cut for the opposite shifts has respectively 3r−1 and 3r+1 independent symbols, giving reciprocal indices by [Gross et al., §7.4, Eq. 33](https://arxiv.org/abs/0910.3675).
+- **No remaining theory findings.** The theorem controls the maximum of both radii. The response data certify specific walls and cannot optimize the class. The source separates this distinction and makes no general quantum claim.
